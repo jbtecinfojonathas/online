@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB TecInfo ® | Jonathas Borges — Consultoria, Suporte & Infraestrutura em TI</title>
+    <meta name="description" content="Portfólio profissional de Jonathas Borges (JB TecInfo ®). Mais de 20 anos de experiência em Consultoria de TI, Suporte Remoto (RustDesk) e Presencial em São Paulo, Redes, Servidores e Sistemas.">
+
+    <!-- Favicon oficial (logo-jb.png na raiz com fallback SVG fiel ao emblema JB) -->
+    <link rel="icon" type="image/png" href="logo-jb.png">
+    <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23092344'/%3E%3Cpath d='M18 46C34 22 86 24 102 64C106 74 102 88 90 98C98 84 98 68 92 56C78 32 38 30 18 46Z' fill='%23E5A93C'/%3E%3Cpath d='M26 48C42 30 82 32 94 64C98 74 94 86 84 94C90 82 90 70 86 60C74 40 44 38 26 48Z' fill='%238B8E93'/%3E%3Ctext x='36' y='80' font-family='Georgia,serif' font-weight='bold' font-size='44' fill='%23E5A93C'%3EJ%3C/text%3E%3Ctext x='54' y='88' font-family='Georgia,serif' font-weight='bold' font-size='42' fill='%23E5A93C'%3EB%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050E19',
+                            900: '#091829',
+                            800: '#0D223A',
+                            700: '#153254',
+                            600: '#1E4470',
+                        },
+                        gold: {
+                            300: '#F7D388',
+                            400: '#F0BC59',
+                            500: '#E5A93C',
+                            600: '#C88D23',
+                        }
+                    },
+                    boxShadow: {
+                        'gold': '0 10px 30px -10px rgba(229, 169, 60, 0.35)',
+                        'card': '0 20px 45px -15px rgba(5, 14, 25, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(229, 169, 60, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .glass-header {
+            background: rgba(9, 24, 41, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .book-spine {
+            background: linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 18%, rgba(0,0,0,0.45) 35%, rgba(255,255,255,0.06) 100%);
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Toast de Notificação (substitui alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-800 border border-gold-500/60 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold text-white">Ação concluída!</p>
+                <p id="toast-desc" class="text-xs text-slate-300">Copiado para a área de transferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABEÇALHO FIXO                                                     -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Oficial Circular JB (logo-jb.png com fallback SVG fiel) + Texto JB TecInfo ® -->
+                <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-full bg-[#092344] border-2 border-gold-500/80 flex items-center justify-center shadow-gold overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+                        <img src="logo-jb.png"
+                             alt="Logo Oficial JB TecInfo"
+                             class="w-full h-full object-cover"
+                             onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');">
+                        <!-- Fallback SVG fiel ao emblema circular azul-marinho com arco duplo dourado/prata -->
+                        <svg id="header-logo-fallback" class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="60" cy="60" r="60" fill="#092344"/>
+                            <path d="M16 48C32 20 88 22 104 64C108 75 104 90 91 100C99 86 99 69 93 56C78 30 37 29 16 48Z" fill="#E5A93C"/>
+                            <path d="M25 50C41 30 83 32 95 64C99 75 95 87 84 95C90 83 90 70 86 60C73 39 43 38 25 50Z" fill="#8E9299"/>
+                            <text x="34" y="81" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="46" fill="#E5A93C">J</text>
+                            <text x="53" y="90" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="44" fill="#E5A93C">B</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">
+                            JB <span class="text-gold-400">TecInfo</span> <sup class="text-xs text-gold-400 font-bold">®</sup>
+                        </span>
+                        <span class="text-[11px] text-slate-300 tracking-wider uppercase block mt-1">Jonathas Borges • TI</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+                    <a href="#inicio" class="hover:text-gold-400 transition-colors">Início</a>
+                    <a href="#sobre" class="hover:text-gold-400 transition-colors">Sobre</a>
+                    <a href="#servicos" class="hover:text-gold-400 transition-colors">Serviços</a>
+                    <a href="#planos" class="hover:text-gold-400 transition-colors">Planos &amp; Express</a>
+                    <a href="#trajetoria" class="hover:text-gold-400 transition-colors">Trajetória</a>
+                    <a href="#livro" class="hover:text-gold-400 transition-colors">Livro</a>
+                    <a href="#contato" class="hover:text-gold-400 transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão WhatsApp + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Vim%20pelo%20site%20da%20JB%20TecInfo%20e%20gostaria%20de%20um%20atendimento."
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow-gold transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>WhatsApp</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu"
+                            class="lg:hidden p-2.5 rounded-xl bg-navy-800 border border-white/10 text-slate-200 hover:text-gold-400">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-1.5">
+            <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Início</a>
+            <a href="#sobre" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Sobre</a>
+            <a href="#servicos" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Serviços</a>
+            <a href="#planos" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Planos &amp; Express</a>
+            <a href="#trajetoria" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Trajetória</a>
+            <a href="#livro" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Livro</a>
+            <a href="#contato" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Contato</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Vim%20pelo%20site%20da%20JB%20TecInfo." target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-gold-500 text-navy-950 font-bold py-3 rounded-xl">
+                    <span>WhatsApp: (11) 93498-8383</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 bg-grid-pattern py-16 sm:py-24 lg:py-28 border-b border-white/10">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-navy-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Principal -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-navy-800 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span>Consultoria, Suporte &amp; Infraestrutura em TI</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.14] tracking-tight">
+                        Soluções completas em <span class="text-gold-400">Tecnologia da Informação</span> com mais de 20 anos de experiência.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Olá, sou <strong class="text-white">Jonathas Borges</strong>, fundador da <strong class="text-gold-400">JB TecInfo ®</strong>. Ofereço consultoria especializada, suporte técnico presencial em <strong class="text-white">São Paulo</strong> e atendimento remoto imediato para <strong class="text-white">todo o Brasil via RustDesk</strong>, unindo clareza, agilidade e segurança operacional.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Gostaria%20de%20solicitar%20um%20atendimento%20pela%20JB%20TecInfo."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-7 py-4 rounded-2xl shadow-gold transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Solicitar Atendimento no WhatsApp</span>
+                        </a>
+                        <a href="#servicos"
+                           class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-gold-400/50 font-semibold px-7 py-4 rounded-2xl transition-all text-sm sm:text-base">
+                            <span>Conhecer Serviços e Planos</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Painel Lateral de Métricas com Selo Oficial JB -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Cartão de Identidade Oficial com Logo Circular JB -->
+                    <div class="bg-gradient-to-r from-navy-950 to-navy-800 border border-gold-500/40 rounded-2xl p-5 shadow-card flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-[#092344] border-2 border-gold-500 shadow-gold overflow-hidden shrink-0 flex items-center justify-center">
+                            <img src="logo-jb.png"
+                                 alt="Emblema JB TecInfo"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');">
+                            <svg id="hero-logo-fallback" class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="60" cy="60" r="60" fill="#092344"/>
+                                <path d="M16 48C32 20 88 22 104 64C108 75 104 90 91 100C99 86 99 69 93 56C78 30 37 29 16 48Z" fill="#E5A93C"/>
+                                <path d="M25 50C41 30 83 32 95 64C99 75 95 87 84 95C90 83 90 70 86 60C73 39 43 38 25 50Z" fill="#8E9299"/>
+                                <text x="34" y="81" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="46" fill="#E5A93C">J</text>
+                                <text x="53" y="90" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="44" fill="#E5A93C">B</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400 block">Marca Registrada</span>
+                            <h2 class="font-display font-extrabold text-xl text-white leading-tight">JB TecInfo <sup class="text-xs text-gold-400">®</sup></h2>
+                            <p class="text-xs text-slate-300 mt-0.5">Jonathas Borges • Analista &amp; Consultor em TI</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-navy-800/90 border border-white/10 hover:border-gold-500/40 rounded-2xl p-6 shadow-card transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="font-display font-bold text-lg text-white block">Presencial &amp; Remoto (RustDesk)</span>
+                                <p class="text-sm text-slate-300 mt-0.5">Visitas técnicas em São Paulo e conexão remota rápida e segura para todo o Brasil.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-navy-800/90 border border-white/10 hover:border-gold-500/40 rounded-2xl p-6 shadow-card transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            </div>
+                            <div>
+                                <span class="font-display font-bold text-lg text-white block">Empresas &amp; Residências</span>
+                                <p class="text-sm text-slate-300 mt-0.5">Contratos mensais preventivos, projetos de rede/servidores e atendimentos avulsos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SEÇÃO SOBRE MIM & MISSÃO                                           -->
+    <!-- ===================================================================== -->
+    <section id="sobre" class="py-20 lg:py-28 bg-navy-800/40 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Cartão Identidade -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-950 border border-gold-500/30 rounded-3xl p-8 sm:p-10 shadow-card relative overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl"></div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-navy-800 border-2 border-gold-500 flex items-center justify-center shrink-0">
+                                <span class="font-display font-extrabold text-2xl text-gold-400">JB</span>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-white">Jonathas Borges</h2>
+                                <p class="text-sm text-gold-400 font-medium">JB TecInfo ® • Analista &amp; Consultor TI</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-gold-500/30 mb-6">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-400 block mb-1.5">Nossa Missão</span>
+                            <p class="text-base font-medium text-white leading-relaxed">
+                                “Transformar desafios técnicos em ambientes estáveis, seguros e fáceis de operar, capacitando pessoas e empresas a usar a tecnologia com clareza e eficiência.”
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between py-2 border-b border-white/10">
+                                <span class="text-slate-400">Marca Registrada</span>
+                                <span class="font-semibold text-white">JB TecInfo ®</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-white/10">
+                                <span class="text-slate-400">Atendimento Presencial</span>
+                                <span class="font-semibold text-white">São Paulo — SP</span>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <span class="text-slate-400">Atendimento Remoto</span>
+                                <span class="font-semibold text-gold-400">Todo o Brasil (RustDesk)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apresentação & Pilares -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">Sobre Mim</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4 leading-tight">
+                            Experiência técnica sólida, linguagem acessível e compromisso com resultados.
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Sou <strong class="text-white">Jonathas Borges</strong>, técnico em informática e analista em TI com mais de <strong class="text-white">20 anos de experiência prática</strong>. Atuo desde a manutenção e diagnóstico de estações de trabalho até projetos de infraestrutura de redes, administração de servidores <strong class="text-gold-400">Windows e Linux</strong> e implantação de sistemas de gestão (como <strong class="text-gold-400">MapOS</strong>).
+                    </p>
+
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Através da <strong class="text-white">JB TecInfo ®</strong>, entrego atendimento transparente com laudos técnicos claros, termos de garantia definidos e foco na continuidade do seu trabalho.
+                    </p>
+
+                    <!-- 3 Pilares -->
+                    <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-white text-sm">Atendimento Humanizado</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Explicação clara sem termos complicados para que você entenda cada solução aplicada.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-white text-sm">Segurança &amp; Continuidade</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Rotinas de backup, protocolos atualizados, permissões de acesso e boas práticas de LGPD.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-white text-sm">Agilidade Remota &amp; Presencial</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Conexão remota rápida via RustDesk ou atendimento técnico no local em São Paulo.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEÇÃO SERVIÇOS (6 CARDS NUMERADOS)                                 -->
+    <!-- ===================================================================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-navy-900 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">Áreas de Atuação</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">Serviços Especializados em TI</h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Soluções completas para manter seus computadores, redes, servidores e sistemas operando com máxima estabilidade.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- 01 / CONSULTORIA -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">01 / CONSULTORIA</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Consultoria em TI</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Diagnóstico técnico detalhado, levantamento de necessidades, organização de arquivos e pastas digitais, laudos técnicos e elaboração de planos preventivos.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('01 / Consultoria em TI')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Solicitar consultoria</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- 02 / SUPORTE -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">02 / SUPORTE</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Suporte Remoto &amp; Presencial</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Atendimento remoto ágil (via <strong class="text-white">RustDesk</strong>) e presencial, manutenção de computadores e notebooks, formatação, upgrades de SSD/RAM e resolução de falhas.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('02 / Suporte Remoto & Presencial')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Agendar suporte</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- 03 / SISTEMAS -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">03 / SISTEMAS</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Análise &amp; Implantação de Sistemas</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Análise de sistemas, levantamento de requisitos, organização de processos operacionais e implantação de plataformas de gestão e OS (incluindo <strong class="text-white">MapOS</strong>).
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('03 / Análise & Implantação de Sistemas')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Implantar sistema</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- 04 / ESTRATÉGIA -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">04 / ESTRATÉGIA</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Estratégia Digital</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Estratégia digital e orientação especializada para uso eficiente de ferramentas em nuvem, comunicação corporativa, segurança de dados e recursos tecnológicos.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('04 / Estratégia Digital')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Planejar melhorias</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- 05 / EDUCAÇÃO -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">05 / EDUCAÇÃO</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Cursos &amp; Treinamentos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Cursos e treinamentos práticos, acessíveis e adequados a diferentes níveis de conhecimento para equipes empresariais, estudantes e usuários individuais.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('05 / Cursos & Treinamentos')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Solicitar treinamento</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- 06 / PROJETOS -->
+                <div class="group bg-navy-800/80 border border-white/10 hover:border-gold-500 rounded-3xl p-8 transition-all flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-extrabold tracking-widest text-gold-400">06 / PROJETOS</span>
+                            <div class="w-11 h-11 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"></path></svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Redes, Servidores &amp; Projetos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Infraestrutura de redes cabeadas e Wi-Fi, servidores <strong class="text-white">Windows/Linux</strong>, switches, inventário técnico e organização completa de estruturas de TI.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectService('06 / Redes, Servidores & Projetos')" class="mt-6 pt-4 border-t border-white/10 text-left text-sm font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+                        <span>Orçar projeto</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SEÇÃO PLANOS EMPRESARIAIS & SUPORTE REMOTO EXPRESS                 -->
+    <!-- ===================================================================== -->
+    <section id="planos" class="py-20 lg:py-28 bg-navy-800/40 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">Planos &amp; Atendimento Ágil</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">Planos Empresariais &amp; Suporte Remoto Express</h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Escolha entre contratos mensais preventivos para empresas ou atendimento avulso rápido via RustDesk.
+                </p>
+
+                <!-- Seletor de Abas Interativas -->
+                <div class="mt-8 inline-flex p-1.5 rounded-2xl bg-navy-950 border border-white/10 shadow-xl">
+                    <button id="btn-tab-planos" type="button" onclick="switchTab('planos')"
+                            class="px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow transition-all">
+                        Planos Empresariais Mensais
+                    </button>
+                    <button id="btn-tab-express" type="button" onclick="switchTab('express')"
+                            class="px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all">
+                        Suporte Remoto Express (Avulso)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ABA 1: PLANOS EMPRESARIAIS MENSAIS + CHAMADO AVULSO -->
+            <div id="panel-planos" class="space-y-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                    
+                    <!-- Plano Básico -->
+                    <div class="bg-navy-900 border border-white/10 hover:border-gold-500/50 rounded-3xl p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Mensal</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1">Plano Básico</h3>
+                            <div class="my-5 pb-5 border-b border-white/10">
+                                <span class="text-sm text-gold-400 font-bold">R$</span>
+                                <span class="font-display font-extrabold text-3xl text-white">699,00</span>
+                                <span class="text-xs text-slate-400">/mês</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Suporte remoto até <strong class="text-white">5 equipamentos</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span><strong class="text-white">2 visitas técnicas</strong> por mês</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Manutenção preventiva periódica</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectService('Plano Básico — R$ 699,00/mês')"
+                                class="mt-7 w-full py-3 px-4 rounded-xl bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 border border-white/10 font-bold text-sm transition-colors">
+                            Contratar Básico
+                        </button>
+                    </div>
+
+                    <!-- Plano Empresarial (Mais Procurado) -->
+                    <div class="relative bg-gradient-to-b from-navy-800 to-navy-950 border-2 border-gold-500 rounded-3xl p-7 flex flex-col justify-between shadow-gold lg:-translate-y-2">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full whitespace-nowrap">
+                            Mais Procurado
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Mensal</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1">Plano Empresarial</h3>
+                            <div class="my-5 pb-5 border-b border-white/15">
+                                <span class="text-sm text-gold-400 font-bold">R$</span>
+                                <span class="font-display font-extrabold text-3xl text-white">1.399,00</span>
+                                <span class="text-xs text-slate-300">/mês</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-200">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Suporte remoto até <strong class="text-white">15 equipamentos</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span><strong class="text-white">4 visitas técnicas</strong> por mês</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Gestão de rede e rotinas de backups</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectService('Plano Empresarial — R$ 1.399,00/mês')"
+                                class="mt-7 w-full py-3.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-gold transition-colors">
+                            Contratar Empresarial
+                        </button>
+                    </div>
+
+                    <!-- Plano Avançado -->
+                    <div class="bg-navy-900 border border-white/10 hover:border-gold-500/50 rounded-3xl p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Mensal</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1">Plano Avançado</h3>
+                            <div class="my-5 pb-5 border-b border-white/10">
+                                <span class="text-sm text-gold-400 font-bold">R$</span>
+                                <span class="font-display font-extrabold text-3xl text-white">2.799,00</span>
+                                <span class="text-xs text-slate-400">/mês</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Suporte remoto e presencial <strong class="text-white">ilimitado</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Até <strong class="text-white">30 equipamentos</strong> + servidores</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Monitoramento 24h e segurança digital</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectService('Plano Avançado — R$ 2.799,00/mês')"
+                                class="mt-7 w-full py-3 px-4 rounded-xl bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 border border-white/10 font-bold text-sm transition-colors">
+                            Contratar Avançado
+                        </button>
+                    </div>
+
+                    <!-- Chamado Avulso -->
+                    <div class="bg-navy-950 border border-gold-500/30 hover:border-gold-500 rounded-3xl p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Sob Demanda</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1">Chamado Avulso</h3>
+                            <div class="my-5 pb-5 border-b border-white/10">
+                                <span class="text-sm text-gold-400 font-bold">R$</span>
+                                <span class="font-display font-extrabold text-3xl text-white">200,00</span>
+                                <span class="text-xs text-slate-400">/hora</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Atendimento remoto ou presencial sob demanda</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Sem vínculo de mensalidade</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gold-400 font-bold">✓</span>
+                                    <span>Ideal para diagnósticos e manutenções pontuais</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectService('Chamado Avulso — R$ 200,00/hora')"
+                                class="mt-7 w-full py-3 px-4 rounded-xl bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 border border-gold-500/40 font-bold text-sm transition-colors">
+                            Solicitar Avulso
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ABA 2: SUPORTE REMOTO EXPRESS (ATÉ 30 MIN) — R$ 100,00 -->
+            <div id="panel-express" class="hidden">
+                <div class="max-w-5xl mx-auto bg-navy-950 border-2 border-gold-500/70 rounded-3xl p-8 sm:p-10 shadow-2xl">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- Coluna Esquerda: Detalhes & Passo a Passo RustDesk -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="px-3.5 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold uppercase tracking-wider">
+                                    Sessão Rápida • Até 30 min
+                                </span>
+                                <span class="text-xs font-semibold text-gold-400">Via RustDesk • Todo o Brasil</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                                    Suporte Remoto Express — <span class="text-gold-400">R$ 100,00</span>
+                                </h3>
+                                <p class="text-sm sm:text-base text-slate-300 mt-2">
+                                    Solução rápida para ajustes pontuais (configuração de impressora, e-mail, certificado digital, instalação de programas e otimizações rápidas) sem precisar sair de casa ou do escritório.
+                                </p>
+                            </div>
+
+                            <!-- 4 Passos Claros -->
+                            <div class="space-y-3">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400">Como iniciar seu atendimento em 4 passos:</h4>
+                                
+                                <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                    <div class="p-4 rounded-2xl bg-navy-900 border border-white/10">
+                                        <span class="font-display font-extrabold text-gold-400 block mb-1">1. Baixar e instalar o RustDesk</span>
+                                        <p class="text-slate-300">Acesse <a href="https://rustdesk.com" target="_blank" rel="noopener noreferrer" class="text-gold-400 underline font-semibold">rustdesk.com</a>, baixe e instale o programa gratuito no seu PC.</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-navy-900 border border-white/10">
+                                        <span class="font-display font-extrabold text-gold-400 block mb-1">2. Fazer login na conta gratuita</span>
+                                        <p class="text-slate-300">Entre com sua conta gratuita (Google/GitHub) no RustDesk para liberar a conexão.</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-navy-900 border border-white/10">
+                                        <span class="font-display font-extrabold text-gold-400 block mb-1">3. Enviar ID e Senha no WhatsApp</span>
+                                        <p class="text-slate-300">Envie o <strong>ID</strong> e a <strong>Senha</strong> exibidos no app para <strong class="text-white">(11) 93498-8383</strong>.</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-navy-900 border border-white/10">
+                                        <span class="font-display font-extrabold text-gold-400 block mb-1">4. Pagar via Pix e autorizar</span>
+                                        <p class="text-slate-300">Realize o Pix de <strong>R$ 100,00</strong>, envie o comprovante e clique em <em>Aceitar</em> na tela.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Cartão Pix Interativo -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-gradient-to-br from-navy-800 to-navy-900 border border-gold-500/50 rounded-3xl p-7 text-center space-y-5 shadow-card">
+                                <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 px-3 py-1 rounded-full">
+                                    Pagamento Instantâneo Pix
+                                </span>
+
+                                <div>
+                                    <p class="text-xs text-slate-400">Valor do Atendimento Express (até 30 min)</p>
+                                    <p class="font-display font-extrabold text-4xl text-white mt-1">R$ 100,00</p>
+                                </div>
+
+                                <div class="bg-navy-950 border border-gold-500/40 rounded-2xl p-4">
+                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Chave Pix (Telefone)</span>
+                                    <span class="font-mono font-extrabold text-xl text-gold-400 tracking-wide block my-1">11934988383</span>
+                                    <span class="text-xs text-slate-300 block">Jonathas Borges • JB TecInfo ®</span>
+                                </div>
+
+                                <button type="button" onclick="copyPixKey()"
+                                        class="w-full py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-gold transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                    <span>Copiar Chave Pix</span>
+                                </button>
+
+                                <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Quero%20iniciar%20um%20Suporte%20Remoto%20Express%20(R%24%20100%2C00).%20J%C3%A1%20estou%20com%20o%20RustDesk%20aberto."
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="w-full py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-colors block">
+                                    Enviar ID RustDesk &amp; Comprovante no WhatsApp →
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SEÇÃO TRAJETÓRIA PROFISSIONAL                                      -->
+    <!-- ===================================================================== -->
+    <section id="trajetoria" class="py-20 lg:py-28 bg-navy-900 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">Trajetória</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">Mais de duas décadas evoluindo com a tecnologia</h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Uma carreira construída na prática de bancada, educação digital, gestão de redes/servidores e implantação de sistemas corporativos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Etapa 1 -->
+                <div class="bg-navy-800/80 border border-white/10 hover:border-gold-500/50 rounded-3xl p-7 transition-all">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/15 text-gold-400 font-display font-bold text-xs mb-4">Base Técnica</span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Suporte &amp; Bancada</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Início da trajetória com diagnóstico de hardware, montagem, manutenção preventiva e corretiva de computadores e atendimento técnico direto ao usuário.
+                    </p>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="bg-navy-800/80 border border-white/10 hover:border-gold-500/50 rounded-3xl p-7 transition-all">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/15 text-gold-400 font-display font-bold text-xs mb-4">2009 — 2012</span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Educação &amp; Inclusão Digital</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Idealização e condução de projetos educacionais e capacitação prática em informática, aproximando a tecnologia do cotidiano de alunos e profissionais.
+                    </p>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="bg-navy-800/80 border border-white/10 hover:border-gold-500/50 rounded-3xl p-7 transition-all">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/15 text-gold-400 font-display font-bold text-xs mb-4">Infraestrutura &amp; Sistemas</span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Redes, Servidores &amp; MapOS</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Administração de redes cabeadas/Wi-Fi, servidores Windows e Linux, políticas de backup, segurança e implantação de sistemas web como o MapOS.
+                    </p>
+                </div>
+
+                <!-- Etapa 4 -->
+                <div class="bg-navy-800/80 border border-gold-500/40 rounded-3xl p-7 transition-all">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-display font-extrabold text-xs mb-4">Consolidação</span>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">JB TecInfo ®</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Consolidação da marca registrada <strong class="text-white">JB TecInfo ®</strong>, atendendo empresas e residências com contratos preventivos e suporte remoto via RustDesk.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SEÇÃO DO LIVRO "TECNOLOGIA NA PRÁTICA" (DUAS COLUNAS LADO A LADO)  -->
+    <!-- ===================================================================== -->
+    <section id="livro" class="py-20 lg:py-28 bg-navy-800/50 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-navy-950 border border-gold-500/35 rounded-3xl p-8 sm:p-12 lg:p-14 shadow-card">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Coluna Esquerda: Capa Oficial do Livro -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="relative w-64 sm:w-72 aspect-[2/3] rounded-r-2xl rounded-l-md bg-navy-900 shadow-2xl border border-gold-500/40 overflow-hidden group">
+                            <!-- Efeito realista de lombada -->
+                            <div class="absolute inset-y-0 left-0 w-4 book-spine z-10 pointer-events-none"></div>
+
+                            <!-- Imagem Oficial da Capa (capa_final_corrigida.jpg) -->
+                            <img src="capa_final_corrigida.jpg"
+                                 alt="Capa do livro Tecnologia na Prática - Jonathas Borges"
+                                 class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                 onerror="this.style.display='none'; document.getElementById('book-svg-fallback').classList.remove('hidden');">
+
+                            <!-- Fallback SVG elegante caso o arquivo local ainda não esteja na pasta durante preview -->
+                            <div id="book-svg-fallback" class="hidden w-full h-full bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 p-6 flex flex-col justify-between text-center">
+                                <div class="bg-[#E8E2C8] text-navy-950 rounded-2xl py-4 px-3 shadow-md">
+                                    <span class="font-display font-extrabold text-2xl leading-tight block">TECNOLOGIA<br>NA PRÁTICA</span>
+                                </div>
+                                <p class="font-display font-bold tracking-widest text-sm text-[#E8E2C8]">JONATHAS BORGES</p>
+                                <svg class="w-28 h-28 mx-auto text-sky-400/80" viewBox="0 0 120 120" fill="none">
+                                    <rect x="14" y="54" width="22" height="38" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                                    <rect x="34" y="34" width="32" height="48" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                                    <rect x="64" y="42" width="44" height="34" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                                    <path d="M78 76L74 86H98L94 76" stroke="currentColor" stroke-width="2.5"/>
+                                </svg>
+                                <p class="text-[11px] text-[#E8E2C8] leading-snug">Um guia simples e direto para entender e usar tecnologia no dia a dia</p>
+                            </div>
+                        </div>
+
+                        <span class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-white/10 text-xs font-semibold text-gold-400">
+                            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                            <span>Autor: Jonathas Borges</span>
+                        </span>
+                    </div>
+
+                    <!-- Coluna Direita: Texto Completo, Destaques e Links -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">
+                                CONHECIMENTO COMPARTILHADO · AUTOR
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">
+                                Tecnologia na Prática
+                            </h2>
+                            <p class="text-gold-300 font-semibold text-base sm:text-lg mt-2">
+                                Um guia simples e direto para entender e usar tecnologia no dia a dia
+                            </p>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Nascida da experiência prática em suporte técnico e capacitação — iniciada em projetos educacionais e de inclusão digital realizados entre <strong class="text-white">2009 e 2012</strong> — esta obra foi escrita para desmistificar o uso de computadores, celulares e internet com linguagem clara, direta e sem jargões difíceis.
+                        </p>
+
+                        <!-- Lista de 3 Destaques do Livro -->
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-200">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                <span>Uso seguro e consciente da internet e dispositivos;</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                <span>Soluções práticas para problemas comuns do cotidiano;</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                <span>Autonomia digital para estudantes, profissionais e famílias.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Links e Botões de Ação ao lado da capa -->
+                        <div class="pt-3 flex flex-col sm:flex-row flex-wrap gap-4">
+                            <button type="button" onclick="openBookModal()"
+                                    class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-6 py-3.5 rounded-xl shadow-gold transition-all text-sm">
+                                <span>Conheça o livro e outras publicações →</span>
+                            </button>
+
+                            <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Tenho%20interesse%20no%20livro%20%22Tecnologia%20na%20Pr%C3%A1tica%22%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-6 py-3.5 rounded-xl transition-all text-sm">
+                                <span>Solicitar exemplar ou informações no WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SEÇÃO CONTATO & RODAPÉ                                             -->
+    <!-- ===================================================================== -->
+    <section id="contato" class="py-20 lg:py-28 bg-navy-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Dados Diretos -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-gold-500/15 border border-gold-500/30 px-3.5 py-1.5 rounded-full">Contato</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">Fale com a JB TecInfo ®</h2>
+                        <p class="text-slate-300 mt-3 text-base leading-relaxed">
+                            Entre em contato para solicitar orçamento, agendar uma visita técnica em São Paulo ou iniciar seu suporte remoto via RustDesk.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Vim%20pelo%20site%20da%20JB%20TecInfo."
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-4 p-5 rounded-2xl bg-navy-800 border border-white/10 hover:border-gold-500 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">WhatsApp / Telefone</span>
+                                <span class="font-display font-bold text-lg text-white">(11) 93498-8383</span>
+                            </div>
+                        </a>
+
+                        <a href="mailto:jbtecinfojonathas@gmail.com"
+                           class="flex items-center gap-4 p-5 rounded-2xl bg-navy-800 border border-white/10 hover:border-gold-500 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-xs text-slate-400 block">E-mail Profissional</span>
+                                <span class="font-bold text-sm sm:text-base text-white truncate block">jbtecinfojonathas@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <div class="p-5 rounded-2xl bg-navy-950 border border-white/10 space-y-2 text-sm">
+                            <p class="text-slate-300"><strong class="text-gold-400">Atendimento Presencial:</strong> São Paulo — SP</p>
+                            <p class="text-slate-300"><strong class="text-gold-400">Atendimento Remoto:</strong> Todo o Brasil via RustDesk</p>
+                            <p class="text-slate-300"><strong class="text-gold-400">Chave Pix (Telefone):</strong> <span class="font-mono text-white">11934988383</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Funcional -->
+                <div class="lg:col-span-7">
+                    <div class="bg-navy-800 border border-white/10 rounded-3xl p-8 sm:p-10 shadow-card">
+                        <h3 class="font-display font-bold text-2xl text-white">Solicitar Atendimento</h3>
+                        <p class="text-sm text-slate-300 mt-1 mb-6">
+                            Preencha os dados abaixo para enviar sua solicitação formatada direto para o WhatsApp ou copiar para enviar por e-mail.
+                        </p>
+
+                        <form id="contact-form" onsubmit="sendWhatsAppForm(event)" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="form-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Nome Completo *</label>
+                                    <input type="text" id="form-name" required placeholder="Seu nome"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-500 outline-none text-sm text-white">
+                                </div>
+                                <div>
+                                    <label for="form-type" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Empresa / Tipo de Atendimento</label>
+                                    <select id="form-type"
+                                            class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-500 outline-none text-sm text-white">
+                                        <option value="Atendimento Remoto (RustDesk)">Atendimento Remoto (RustDesk)</option>
+                                        <option value="Visita Presencial (São Paulo - SP)">Visita Presencial (São Paulo - SP)</option>
+                                        <option value="Empresa — Contrato Mensal">Empresa — Contrato Mensal</option>
+                                        <option value="Residencial / Profissional Liberal">Residencial / Profissional Liberal</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="form-service" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Serviço ou Plano Desejado</label>
+                                <select id="form-service"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-500 outline-none text-sm text-white">
+                                    <option value="Suporte Remoto Express (até 30 min) — R$ 100,00">Suporte Remoto Express (até 30 min) — R$ 100,00</option>
+                                    <option value="Chamado Avulso — R$ 200,00/hora">Chamado Avulso — R$ 200,00/hora</option>
+                                    <option value="Plano Básico — R$ 699,00/mês">Plano Básico — R$ 699,00/mês</option>
+                                    <option value="Plano Empresarial — R$ 1.399,00/mês">Plano Empresarial — R$ 1.399,00/mês</option>
+                                    <option value="Plano Avançado — R$ 2.799,00/mês">Plano Avançado — R$ 2.799,00/mês</option>
+                                    <option value="01 / Consultoria em TI">01 / Consultoria em TI</option>
+                                    <option value="02 / Suporte Remoto & Presencial">02 / Suporte Remoto &amp; Presencial</option>
+                                    <option value="03 / Análise & Implantação de Sistemas">03 / Análise &amp; Implantação de Sistemas</option>
+                                    <option value="04 / Estratégia Digital">04 / Estratégia Digital</option>
+                                    <option value="05 / Cursos & Treinamentos">05 / Cursos &amp; Treinamentos</option>
+                                    <option value="06 / Redes, Servidores & Projetos">06 / Redes, Servidores &amp; Projetos</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="form-message" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Mensagem / Descrição do Problema *</label>
+                                <textarea id="form-message" rows="4" required placeholder="Descreva o que você precisa..."
+                                          class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-500 outline-none text-sm text-white resize-y"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit"
+                                        class="flex-1 inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold py-4 px-6 rounded-xl shadow-gold transition-all text-sm">
+                                    <span>Enviar Solicitação via WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="copyEmailData()"
+                                        class="inline-flex items-center justify-center gap-2 bg-navy-950 hover:bg-navy-900 border border-white/15 text-white font-bold py-4 px-5 rounded-xl transition-colors text-sm">
+                                    <span>Copiar Dados para E-mail</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Completo -->
+    <footer class="bg-navy-950 border-t border-white/10 py-10 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#092344] border border-gold-500/70 overflow-hidden flex items-center justify-center shrink-0">
+                    <img src="logo-jb.png"
+                         alt="Logo JB TecInfo"
+                         class="w-full h-full object-cover"
+                         onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');">
+                    <svg id="footer-logo-fallback" class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="60" cy="60" r="60" fill="#092344"/>
+                        <path d="M16 48C32 20 88 22 104 64C108 75 104 90 91 100C99 86 99 69 93 56C78 30 37 29 16 48Z" fill="#E5A93C"/>
+                        <path d="M25 50C41 30 83 32 95 64C99 75 95 87 84 95C90 83 90 70 86 60C73 39 43 38 25 50Z" fill="#8E9299"/>
+                        <text x="34" y="81" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="46" fill="#E5A93C">J</text>
+                        <text x="53" y="90" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="44" fill="#E5A93C">B</text>
+                    </svg>
+                </div>
+                <span class="font-display font-extrabold text-white text-base">JB <span class="text-gold-400">TecInfo</span> ®</span>
+                <span>— Jonathas Borges</span>
+            </div>
+            <p class="text-xs text-center md:text-right">
+                © <span id="year"></span> JB TecInfo ® — Jonathas Borges. Todos os direitos reservados. • (11) 93498-8383 • jbtecinfojonathas@gmail.com
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL INTERATIVO DO LIVRO "TECNOLOGIA NA PRÁTICA"                     -->
+    <!-- ===================================================================== -->
+    <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+        <div class="bg-navy-900 border border-gold-500/50 rounded-3xl max-w-2xl w-full p-7 sm:p-9 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeBookModal()" aria-label="Fechar janela"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-full bg-navy-800 hover:bg-gold-500 text-slate-300 hover:text-navy-950 flex items-center justify-center font-bold transition-colors">
+                ✕
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Ficha Técnica &amp; Sinopse</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">Tecnologia na Prática</h3>
+            <p class="text-sm text-gold-300 mt-1">Por Jonathas Borges • JB TecInfo ®</p>
+
+            <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p>
+                    <strong class="text-white">Sinopse Completa:</strong> Escrito para tornar a informática acessível a qualquer pessoa, o livro <em>Tecnologia na Prática</em> reúne ensinamentos consolidados desde o projeto educacional conduzido por Jonathas Borges entre 2009 e 2012 até sua atuação atual como consultor e analista de TI.
+                </p>
+                <p>
+                    Com exemplos reais do dia a dia, o leitor aprende a proteger suas contas e dados pessoais contra golpes digitais, organizar arquivos e backups sem complicação, entender o funcionamento de computadores, smartphones e redes domésticas, além de ganhar autonomia para resolver pequenos imprevistos tecnológicos.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-3 bg-navy-950 p-4 rounded-2xl border border-white/10 text-xs">
+                    <div><span class="text-slate-400">Autor:</span> <strong class="text-white">Jonathas Borges</strong></div>
+                    <div><span class="text-slate-400">Selo:</span> <strong class="text-white">JB TecInfo ®</strong></div>
+                    <div><span class="text-slate-400">Público-alvo:</span> <strong class="text-white">Estudantes, famílias e profissionais</strong></div>
+                    <div><span class="text-slate-400">Formato:</span> <strong class="text-white">Guia Prático Ilustrado</strong></div>
+                </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <a href="https://wa.me/5511934988383?text=Ol%C3%A1%20Jonathas!%20Vi%20a%20sinopse%20do%20livro%20%22Tecnologia%20na%20Pr%C3%A1tica%22%20no%20seu%20site%20e%20quero%20adquirir%20ou%20saber%20mais."
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm text-center shadow-gold transition-colors">
+                    Adquirir / Falar com o Autor no WhatsApp
+                </a>
+                <button type="button" onclick="closeBookModal()"
+                        class="py-3.5 px-5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm transition-colors">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS FUNCIONAIS                                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        menuBtn.addEventListener('click', () => {
+            const hidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !hidden);
+            iconClose.classList.toggle('hidden', hidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Abas Planos Empresariais vs Suporte Remoto Express
+        function switchTab(tab) {
+            const btnPlanos = document.getElementById('btn-tab-planos');
+            const btnExpress = document.getElementById('btn-tab-express');
+            const panelPlanos = document.getElementById('panel-planos');
+            const panelExpress = document.getElementById('panel-express');
+
+            if (tab === 'planos') {
+                btnPlanos.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow transition-all';
+                btnExpress.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all';
+                panelPlanos.classList.remove('hidden');
+                panelExpress.classList.add('hidden');
+            } else {
+                btnExpress.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow transition-all';
+                btnPlanos.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all';
+                panelExpress.classList.remove('hidden');
+                panelPlanos.classList.add('hidden');
+            }
+        }
+
+        // Selecionar Serviço/Plano e rolar até o formulário
+        function selectService(value) {
+            const select = document.getElementById('form-service');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === value) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('form-name').focus(), 500);
+        }
+
+        // Toast Visual
+        let toastTimer;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Função de cópia compatível com execCommand
+        function copyText(text, title, desc) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(title, desc);
+            } catch (e) {
+                showToast('Atenção', 'Copie manualmente: ' + text);
+            }
+            document.body.removeChild(el);
+        }
+
+        function copyPixKey() {
+            copyText('11934988383', 'Chave Pix copiada!', 'Chave 11934988383 pronta para colar no aplicativo do seu banco.');
+        }
+
+        function buildMessage() {
+            const name = document.getElementById('form-name').value.trim();
+            const type = document.getElementById('form-type').value;
+            const service = document.getElementById('form-service').value;
+            const msg = document.getElementById('form-message').value.trim();
+
+            return `Olá Jonathas (JB TecInfo ®)! Gostaria de solicitar um atendimento:\n\n` +
+                   `*Nome:* ${name || 'Não informado'}\n` +
+                   `*Modalidade:* ${type}\n` +
+                   `*Serviço/Plano:* ${service}\n` +
+                   `*Mensagem:* ${msg || 'Aguardo retorno.'}`;
+        }
+
+        function sendWhatsAppForm(e) {
+            e.preventDefault();
+            const text = encodeURIComponent(buildMessage());
+            window.open(`https://wa.me/5511934988383?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyEmailData() {
+            copyText(buildMessage(), 'Dados copiados!', 'Cole no seu e-mail para enviar para jbtecinfojonathas@gmail.com.');
+        }
+
+        // Modal do Livro
+        function openBookModal() {
+            const modal = document.getElementById('book-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookModal() {
+            const modal = document.getElementById('book-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('book-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'book-modal') closeBookModal();
+        });
+    </script>
+</body>
+</html>
