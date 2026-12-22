@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Laudo de Vistoria e Recibo de Entrega</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --navy: #0D223A;
+      --gold: #D4AF37;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --ok: #15803D;
+      --warn: #B45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 16px auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #FFFFFF;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      background: var(--navy-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .monogram {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #E2E8F0;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      font-size: 12px;
+    }
+
+    .meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meta-box label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .doc-meta input,
+    .doc-meta select {
+      padding: 5px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--gold);
+      background: var(--navy-dark);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .doc-meta input#osNumber {
+      width: 95px;
+      text-align: center;
+    }
+
+    .doc-meta input#docDate {
+      width: 132px;
+    }
+
+    .doc-meta select#serviceType {
+      min-width: 185px;
+    }
+
+    .content {
+      padding: 18px 20px;
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 6px 10px;
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 13px;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .checklist-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      background: #FFFFFF;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-label {
+      font-size: 13px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .status-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-btn {
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .status-btn.active-ok {
+      background: #DCFCE7;
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .status-btn.active-warn {
+      background: #FEF3C7;
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .obs-input {
+      margin-top: 6px;
+      display: none;
+    }
+
+    .obs-input.visible {
+      display: block;
+    }
+
+    .terms-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11.5px;
+      color: #334155;
+      margin-top: 8px;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      background: #FFFFFF;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .tech-sig-box {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #94A3B8;
+      margin-bottom: 5px;
+      overflow: hidden;
+    }
+
+    .tech-sig-box img {
+      max-height: 98px;
+      max-width: 92%;
+      object-fit: contain;
+      display: block;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 110px;
+      border: 1px dashed #94A3B8;
+      border-radius: 4px;
+      background: #FFFFFF;
+      touch-action: none;
+      display: block;
+    }
+
+    .sig-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-top: 5px;
+      color: var(--text);
+    }
+
+    .footer {
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .grid, .signatures {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .doc-meta {
+        width: 100%;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      :root {
+        color-scheme: light only;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+      }
+
+      .toolbar, .no-print {
+        display: none !important;
+      }
+
+      .page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+      }
+
+      .header {
+        background: #0D223A !important;
+        color: #FFFFFF !important;
+        padding: 12px 14px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+
+      .doc-meta input,
+      .doc-meta select {
+        color: #FFFFFF !important;
+        background: #091829 !important;
+        border: 1px solid #D4AF37 !important;
+      }
+
+      .content {
+        padding: 12px 4px !important;
+        background: #FFFFFF !important;
+      }
+
+      .grid, .signatures {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      input[type="text"], input[type="date"], textarea {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        padding: 4px 6px !important;
+        font-size: 11px !important;
+      }
+
+      .checklist-item {
+        background: #FFFFFF !important;
+        padding: 5px 8px !important;
+        margin-bottom: 4px !important;
+        page-break-inside: avoid;
+      }
+
+      .status-btn {
+        display: none !important;
+      }
+
+      .status-btn.active-ok,
+      .status-btn.active-warn {
+        display: inline-block !important;
+        background: #FFFFFF !important;
+      }
+
+      .sig-box, .tech-sig-box, canvas.sig-pad, .terms-box, .footer {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <strong>JB TecInfo — Vistoria</strong>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-outline" onclick="markAllOk()">Marcar todos OK</button>
+      <button type="button" class="btn btn-outline" onclick="clearForm()">Limpar</button>
+      <button type="button" class="btn btn-gold" onclick="exportPDF()">Salvar / Gerar PDF</button>
+    </div>
+  </div>
+
+  <div class="page" id="printable-area">
+    <div class="header">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="logo.png" alt="Logo JB TecInfo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+          <span id="logoFallback" class="monogram" style="display:none;">JB</span>
+        </div>
+        <div>
+          <h1>JB TECINFO</h1>
+          <p>Laudo de Vistoria Técnica e Recibo de Entrega</p>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div class="meta-box">
+          <label for="osNumber">OS Map-OS</label>
+          <input type="text" id="osNumber" placeholder="Ex: 3205" oninput="saveDraft()" />
+        </div>
+        <div class="meta-box">
+          <label for="docDate">Data</label>
+          <input type="date" id="docDate" onchange="saveDraft()" />
+        </div>
+        <div class="meta-box">
+          <label for="serviceType">Tipo de Atendimento</label>
+          <select id="serviceType" onchange="saveDraft()">
+            <option value="Vistoria de Entrada (Check-in)">Vistoria de Entrada (Check-in)</option>
+            <option value="Vistoria de Saída / Entrega">Vistoria de Saída / Entrega</option>
+            <option value="Atendimento / Manutenção">Atendimento / Manutenção</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">1. Dados do Cliente e Equipamento</div>
+        <div class="grid">
+          <div class="field">
+            <label>Cliente</label>
+            <input type="text" id="clientName" placeholder="Nome completo" oninput="saveDraft()" />
+          </div>
+          <div class="field">
+            <label>CPF / CNPJ</label>
+            <input type="text" id="clientDoc" placeholder="000.000.000-00" oninput="saveDraft()" />
+          </div>
+          <div class="field">
+            <label>Equipamento / Modelo</label>
+            <input type="text" id="deviceModel" value="Notebook Dell Inspiron 15 3511" oninput="saveDraft()" />
+          </div>
+          <div class="field">
+            <label>Service Tag / Nº de Série</label>
+            <input type="text" id="serviceTag" placeholder="Ex: 7X9K2M3" oninput="saveDraft()" />
+          </div>
+          <div class="field full">
+            <label>Configuração e Acessórios Entregues</label>
+            <input type="text" id="specs" placeholder="Ex: Core i5, 16GB RAM, SSD 512GB, Tela 15.6 FHD + Carregador original Dell" oninput="saveDraft()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>2. Checklist Técnico de Vistoria</span>
+          <button type="button" class="btn btn-gold no-print" style="padding:3px 8px;font-size:11px;" onclick="addCustomItem()">+ Item</button>
+        </div>
+        <div id="checklist-container"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3. Observações Gerais e Condições de Garantia</div>
+        <textarea id="generalNotes" rows="2" placeholder="Observações adicionais ou combinados..." oninput="saveDraft()"></textarea>
+        <div class="terms-box">
+          Declaro que recebi o equipamento identificado acima após vistoria conjunta e conferência dos itens listados. A garantia cobre exclusivamente os serviços executados ou componentes fornecidos conforme prazo acordado em Ordem de Serviço, não cobrindo mau uso, quedas, contato com líquidos, danos elétricos externos, violação de lacres ou alterações de software feitas após a entrega.
+        </div>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <div class="section-title">4. Assinaturas</div>
+        <div class="signatures">
+          <div class="sig-box">
+            <div class="tech-sig-box">
+              <img src="ass.jpg" alt="Assinatura Jonathas Borges" onerror="this.style.display='none'; document.getElementById('sigFallback').style.display='block';" />
+              <span id="sigFallback" style="display:none;font-size:12px;color:#64748B;">Jonathas Borges — JB TecInfo</span>
+            </div>
+            <div class="sig-caption">Responsável Técnico — Jonathas Borges (JB TecInfo)</div>
+          </div>
+          <div class="sig-box">
+            <canvas id="sigClient" class="sig-pad"></canvas>
+            <div class="sig-caption">Assinatura do Cliente</div>
+            <button type="button" class="btn btn-outline no-print" style="color:#334155;border-color:#CBD5E1;margin-top:4px;padding:3px 8px;font-size:11px;" onclick="clearCanvas('sigClient')">Limpar assinatura</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Documento emitido eletronicamente por <strong>JB TecInfo</strong> (CNPJ: 15.290.339/0001-47) • Tel./WhatsApp: (11) 93498-8383 • E-mail: jbtecinfojonathas@gmail.com
+    </div>
+  </div>
+
+  <script>
+    const defaultItems = [
+      "Carcaça e dobradiças (sem folgas, estalos ou descolamento da moldura)",
+      "Conector de energia (DC jack) e carregador (carga firme sem mau contato)",
+      "Diagnóstico de hardware (Dell ePSA F12) e BIOS (F2) sem erros ou bloqueios",
+      "Ciclo de reinicialização (reinicia normalmente sem travar ou piscar códigos no LED)",
+      "Tela (sem manchas de pressão, pixels mortos; touch testado se aplicável)",
+      "Teclado e touchpad (todas as teclas, numérico e cliques funcionando)",
+      "Portas e conexões (USB, HDMI, leitor SD, áudio P2, microfone, webcam, Wi-Fi e Bluetooth)",
+      "Armazenamento, memória e temperatura (saúde do SSD verificada e cooler normal)"
+    ];
+
+    let checklistState = defaultItems.map(text => ({ text, status: 'ok', obs: '' }));
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+      checklistState.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'checklist-item';
+        div.innerHTML = `
+          <div class="checklist-row">
+            <div class="item-label">${idx + 1}. ${item.text}</div>
+            <div class="status-group">
+              <button type="button" class="status-btn ${item.status === 'ok' ? 'active-ok' : ''}" onclick="setStatus(${idx}, 'ok')">✓ OK</button>
+              <button type="button" class="status-btn ${item.status === 'warn' ? 'active-warn' : ''}" onclick="setStatus(${idx}, 'warn')">! Ressalva</button>
+            </div>
+          </div>
+          <input type="text" class="obs-input ${item.status === 'warn' || item.obs ? 'visible' : ''}" placeholder="Descreva a ressalva..." value="${item.obs || ''}" oninput="setObs(${idx}, this.value)" />
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function setStatus(idx, status) {
+      checklistState[idx].status = status;
+      renderChecklist();
+      saveDraft();
+    }
+
+    function setObs(idx, val) {
+      checklistState[idx].obs = val;
+      saveDraft();
+    }
+
+    function markAllOk() {
+      checklistState.forEach(item => item.status = 'ok');
+      renderChecklist();
+      saveDraft();
+    }
+
+    function addCustomItem() {
+      const text = prompt('Digite o novo item de verificação:');
+      if (text && text.trim()) {
+        checklistState.push({ text: text.trim(), status: 'ok', obs: '' });
+        renderChecklist();
+        saveDraft();
+      }
+    }
+
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const data = canvas.toDataURL();
+        canvas.width = rect.width || 300;
+        canvas.height = rect.height || 110;
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = data;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      let drawing = false;
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function clearCanvas(id) {
+      const canvas = document.getElementById(id);
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function saveDraft() {
+      const data = {
+        osNumber: document.getElementById('osNumber').value,
+        docDate: document.getElementById('docDate').value,
+        serviceType: document.getElementById('serviceType').value,
+        clientName: document.getElementById('clientName').value,
+        clientDoc: document.getElementById('clientDoc').value,
+        deviceModel: document.getElementById('deviceModel').value,
+        serviceTag: document.getElementById('serviceTag').value,
+        specs: document.getElementById('specs').value,
+        generalNotes: document.getElementById('generalNotes').value,
+        checklistState
+      };
+      localStorage.setItem('jbtecinfo_chekin_v2', JSON.stringify(data));
+    }
+
+    function loadDraft() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('docDate').value = today;
+      const raw = localStorage.getItem('jbtecinfo_chekin_v2');
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          if (d.osNumber) document.getElementById('osNumber').value = d.osNumber;
+          if (d.docDate) document.getElementById('docDate').value = d.docDate;
+          if (d.serviceType) document.getElementById('serviceType').value = d.serviceType;
+          if (d.clientName) document.getElementById('clientName').value = d.clientName;
+          if (d.clientDoc) document.getElementById('clientDoc').value = d.clientDoc;
+          if (d.deviceModel) document.getElementById('deviceModel').value = d.deviceModel;
+          if (d.serviceTag) document.getElementById('serviceTag').value = d.serviceTag;
+          if (d.specs) document.getElementById('specs').value = d.specs;
+          if (d.generalNotes) document.getElementById('generalNotes').value = d.generalNotes;
+          if (Array.isArray(d.checklistState)) checklistState = d.checklistState;
+        } catch (e) {}
+      }
+      renderChecklist();
+    }
+
+    function clearForm() {
+      if (!confirm('Limpar todos os campos para uma nova vistoria?')) return;
+      localStorage.removeItem('jbtecinfo_chekin_v2');
+      document.getElementById('osNumber').value = '';
+      document.getElementById('serviceType').value = 'Vistoria de Entrada (Check-in)';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientDoc').value = '';
+      document.getElementById('serviceTag').value = '';
+      document.getElementById('specs').value = '';
+      document.getElementById('generalNotes').value = '';
+      checklistState = defaultItems.map(text => ({ text, status: 'ok', obs: '' }));
+      clearCanvas('sigClient');
+      loadDraft();
+    }
+
+    function exportPDF() {
+      const client = (document.getElementById('clientName').value || 'Cliente').trim();
+      const os = (document.getElementById('osNumber').value || '').trim();
+      document.title = os ? `Laudo_OS_${os}_${client}` : `Laudo_Vistoria_${client}`;
+      window.print();
+    }
+
+    loadDraft();
+    setupCanvas('sigClient');
+  </script>
+</body>
+</html>

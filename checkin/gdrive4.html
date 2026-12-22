@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Levantamento Técnico (Google Drive)</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --primary: #0D223A;
+      --gold: #E5A93C;
+      --gold-dark: #C88E26;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --email: #2563eb;
+      --email-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(9, 24, 41, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--primary));
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--navy-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .monogram-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 2px 0 0;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+
+    header p {
+      margin: 4px 0 0 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .form-body {
+      padding: 26px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 22px;
+      background-color: #ffffff;
+    }
+
+    legend {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      padding: 2px 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.question {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      color: var(--navy-dark);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.93rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .options-row label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .rustdesk-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px dashed var(--gold-dark);
+      border-radius: 8px;
+    }
+
+    .rustdesk-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .pc-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .pc-card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .pc-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pc-grid-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .small-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button.btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #ffffff;
+      flex: 1 1 210px;
+    }
+
+    button.btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
+    button.btn-email {
+      background-color: var(--email);
+      color: #ffffff;
+      flex: 1 1 210px;
+    }
+
+    button.btn-email:hover {
+      background-color: var(--email-dark);
+    }
+
+    button.btn-copy {
+      background-color: var(--primary);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    button.btn-copy:hover {
+      background-color: var(--navy-dark);
+    }
+
+    button.secondary {
+      background-color: #e2e8f0;
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    #status-msg {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #059669;
+      display: none;
+      text-align: center;
+    }
+
+    footer {
+      background: #f8fafc;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .form-row,
+      .pc-grid,
+      .pc-grid-sub {
+        grid-template-columns: 1fr;
+      }
+      .form-body {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; border: none; }
+      .actions, #status-msg { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-box">
+      <img src="logo.png" alt="Logo JB TecInfo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+      <span id="logoFallback" class="monogram-fallback" style="display:none;">JB</span>
+    </div>
+    <div>
+      <div class="brand">JB TecInfo</div>
+      <h1>Levantamento Técnico – Sincronização em Nuvem Google Drive</h1>
+      <p>Preencha as informações abaixo para configurarmos a sincronização do Google Drive em até 4 computadores com segurança.</p>
+    </div>
+  </header>
+
+  <div class="form-body">
+    <form id="briefingForm">
+      <!-- IDENTIFICAÇÃO -->
+      <fieldset>
+        <legend>Identificação e Modalidade de Atendimento</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question" for="cliente_nome">Seu Nome / Escritório:</label>
+            <input type="text" id="cliente_nome" name="cliente_nome" placeholder="Ex: Silva Contabilidade" />
+          </div>
+          <div class="form-group">
+            <label class="question" for="cliente_tel">WhatsApp / Telefone de contato:</label>
+            <input type="tel" id="cliente_tel" name="cliente_tel" placeholder="(11) 90000-0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question" for="cliente_email">Seu e-mail de contato:</label>
+            <input type="email" id="cliente_email" name="cliente_email" placeholder="contato@escritorio.com.br" />
+          </div>
+          <div class="form-group">
+            <label class="question" for="melhor_horario">Melhor dia/horário para atendimento:</label>
+            <input type="text" id="melhor_horario" name="melhor_horario" placeholder="Ex: Seg a Sex, após às 14h" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="question">Como prefere realizar o atendimento?</label>
+          <div class="options-row">
+            <label><input type="radio" name="modalidade_atendimento" value="Presencial" onchange="toggleRustDesk()"> Presencial</label>
+            <label><input type="radio" name="modalidade_atendimento" value="Remoto (via RustDesk)" onchange="toggleRustDesk()"> Remoto (via RustDesk)</label>
+          </div>
+        </div>
+
+        <div id="rustdeskBox" class="rustdesk-box">
+          <label class="question" for="rustdesk_id">ID do RustDesk (para acesso remoto):</label>
+          <input type="text" id="rustdesk_id" name="rustdesk_id" placeholder="Ex: 123 456 789 (ou informe depois no WhatsApp)" />
+          <p class="rustdesk-hint">
+            <strong>Dica:</strong> Caso ainda não tenha o RustDesk, baixe em <em>rustdesk.com</em>, faça login na sua conta gratuita para liberar a conexão e envie seu <strong>ID</strong> e <strong>Senha</strong> no momento do atendimento.
+          </p>
+        </div>
+      </fieldset>
+
+      <!-- 1. CONTA GOOGLE -->
+      <fieldset>
+        <legend>1. Dados da Conta Google</legend>
+
+        <div class="form-group">
+          <label class="question">Já possui uma conta Google dedicada para o trabalho/escritório?</label>
+          <div class="options-row">
+            <label><input type="radio" name="conta_dedicada" value="Sim"> Sim</label>
+            <label><input type="radio" name="conta_dedicada" value="Não (criar nova)"> Não, precisaremos criar uma nova</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question" for="email_google">E-mail da conta Google que será utilizada:</label>
+            <input type="email" id="email_google" name="email_google" placeholder="exemplo@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label class="question" for="plano_google">Plano de armazenamento atual:</label>
+            <select id="plano_google" name="plano_google">
+              <option value="Gratuito (15 GB)">Gratuito (15 GB)</option>
+              <option value="Google One 100 GB">Google One (100 GB)</option>
+              <option value="Google One 200 GB">Google One (200 GB)</option>
+              <option value="Google One 2 TB">Google One (2 TB)</option>
+              <option value="Google Workspace">Google Workspace</option>
+              <option value="Não sei informar">Não sei informar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question">A autenticação em duas etapas (2FA) está ativa?</label>
+            <div class="options-row">
+              <label><input type="radio" name="dois_fatores" value="Sim"> Sim</label>
+              <label><input type="radio" name="dois_fatores" value="Não"> Não (ativar na implantação)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="question" for="email_recuperacao">Celular/E-mail de recuperação cadastrado:</label>
+            <input type="text" id="email_recuperacao" name="email_recuperacao" placeholder="Ex: Final 8383 / email@..." />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. COMPUTADORES -->
+      <fieldset>
+        <legend>2. Mapeamento dos Computadores (Até 4 computadores)</legend>
+
+        <div class="pc-card">
+          <div class="pc-card-title">Computador 1</div>
+          <div class="pc-grid">
+            <div>
+              <span class="small-label">Local / Identificação</span>
+              <input type="text" name="pc1_nome" placeholder="Ex: Escritório Principal" />
+            </div>
+            <div>
+              <span class="small-label">Sistema</span>
+              <select name="pc1_so">
+                <option value="Windows 11">Windows 11</option>
+                <option value="Windows 10">Windows 10</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Espaço livre (GB)</span>
+              <input type="number" name="pc1_gb" placeholder="Ex: 120" />
+            </div>
+          </div>
+          <div class="pc-grid-sub">
+            <div>
+              <span class="small-label">Tipo de Disco</span>
+              <select name="pc1_disco">
+                <option value="SSD">SSD</option>
+                <option value="HD">HD</option>
+                <option value="Não sei">Não sei</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Memória RAM</span>
+              <input type="text" name="pc1_ram" placeholder="Ex: 8 GB / 16 GB" />
+            </div>
+            <div>
+              <span class="small-label">Conexão Internet</span>
+              <select name="pc1_net">
+                <option value="Cabo de Rede">Cabo de Rede</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-card">
+          <div class="pc-card-title">Computador 2</div>
+          <div class="pc-grid">
+            <div>
+              <span class="small-label">Local / Identificação</span>
+              <input type="text" name="pc2_nome" placeholder="Ex: Casa / Home Office" />
+            </div>
+            <div>
+              <span class="small-label">Sistema</span>
+              <select name="pc2_so">
+                <option value="Windows 11">Windows 11</option>
+                <option value="Windows 10">Windows 10</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Espaço livre (GB)</span>
+              <input type="number" name="pc2_gb" placeholder="Ex: 80" />
+            </div>
+          </div>
+          <div class="pc-grid-sub">
+            <div>
+              <span class="small-label">Tipo de Disco</span>
+              <select name="pc2_disco">
+                <option value="SSD">SSD</option>
+                <option value="HD">HD</option>
+                <option value="Não sei">Não sei</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Memória RAM</span>
+              <input type="text" name="pc2_ram" placeholder="Ex: 8 GB / 16 GB" />
+            </div>
+            <div>
+              <span class="small-label">Conexão Internet</span>
+              <select name="pc2_net">
+                <option value="Cabo de Rede">Cabo de Rede</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-card">
+          <div class="pc-card-title">Computador 3</div>
+          <div class="pc-grid">
+            <div>
+              <span class="small-label">Local / Identificação</span>
+              <input type="text" name="pc3_nome" placeholder="Ex: Notebook Atendimento" />
+            </div>
+            <div>
+              <span class="small-label">Sistema</span>
+              <select name="pc3_so">
+                <option value="Windows 11">Windows 11</option>
+                <option value="Windows 10">Windows 10</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Espaço livre (GB)</span>
+              <input type="number" name="pc3_gb" placeholder="Ex: 200" />
+            </div>
+          </div>
+          <div class="pc-grid-sub">
+            <div>
+              <span class="small-label">Tipo de Disco</span>
+              <select name="pc3_disco">
+                <option value="SSD">SSD</option>
+                <option value="HD">HD</option>
+                <option value="Não sei">Não sei</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Memória RAM</span>
+              <input type="text" name="pc3_ram" placeholder="Ex: 8 GB / 16 GB" />
+            </div>
+            <div>
+              <span class="small-label">Conexão Internet</span>
+              <select name="pc3_net">
+                <option value="Cabo de Rede">Cabo de Rede</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-card">
+          <div class="pc-card-title">Computador 4 (Opcional)</div>
+          <div class="pc-grid">
+            <div>
+              <span class="small-label">Local / Identificação</span>
+              <input type="text" name="pc4_nome" placeholder="Ex: Recepção / Apoio" />
+            </div>
+            <div>
+              <span class="small-label">Sistema</span>
+              <select name="pc4_so">
+                <option value="Windows 11">Windows 11</option>
+                <option value="Windows 10">Windows 10</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Espaço livre (GB)</span>
+              <input type="number" name="pc4_gb" placeholder="Ex: 150" />
+            </div>
+          </div>
+          <div class="pc-grid-sub">
+            <div>
+              <span class="small-label">Tipo de Disco</span>
+              <select name="pc4_disco">
+                <option value="SSD">SSD</option>
+                <option value="HD">HD</option>
+                <option value="Não sei">Não sei</option>
+              </select>
+            </div>
+            <div>
+              <span class="small-label">Memória RAM</span>
+              <input type="text" name="pc4_ram" placeholder="Ex: 8 GB / 16 GB" />
+            </div>
+            <div>
+              <span class="small-label">Conexão Internet</span>
+              <select name="pc4_net">
+                <option value="Cabo de Rede">Cabo de Rede</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question">Todos possuem usuário administrador?</label>
+            <div class="options-row">
+              <label><input type="radio" name="admin_pc" value="Sim"> Sim</label>
+              <label><input type="radio" name="admin_pc" value="Não / Não tenho certeza"> Não / Não sei</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="question" for="internet_obs">Algum PC trabalha offline por longos períodos?</label>
+            <input type="text" id="internet_obs" name="internet_obs" placeholder="Ex: Não, todos têm internet estável" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. VOLUME E ARQUIVOS -->
+      <fieldset>
+        <legend>3. Volume e Localização dos Arquivos</legend>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question" for="tamanho_total">Tamanho aproximado total (GB) a sincronizar:</label>
+            <input type="text" id="tamanho_total" name="tamanho_total" placeholder="Ex: 45 GB" />
+          </div>
+          <div class="form-group">
+            <label class="question" for="pc_principal">Em qual PC está a versão mais completa hoje?</label>
+            <input type="text" id="pc_principal" name="pc_principal" placeholder="Ex: Computador 1 (Escritório)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="question" for="locais_atuais">Onde os arquivos estão salvos hoje?</label>
+          <input type="text" id="locais_atuais" name="locais_atuais" placeholder="Ex: Documentos, Área de Trabalho, Disco D:, Pendrive" />
+        </div>
+
+        <div class="form-group">
+          <label class="question">Quais tipos de arquivos serão sincronizados?</label>
+          <div class="options-row">
+            <label><input type="checkbox" name="tipos_arquivos" value="Documentos/PDFs"> Documentos/PDFs</label>
+            <label><input type="checkbox" name="tipos_arquivos" value="Planilhas Excel"> Planilhas Excel</label>
+            <label><input type="checkbox" name="tipos_arquivos" value="Fotos/Vídeos"> Fotos/Vídeos</label>
+            <label><input type="checkbox" name="tipos_arquivos" value="Bancos de dados/Backups"> Bancos de dados/Backups</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. PROGRAMAS E CERTIFICADOS -->
+      <fieldset>
+        <legend>4. Programas de IRPF, Folha de Pagamento e Certificados</legend>
+
+        <div class="form-group">
+          <label class="question">Programas da Receita Federal utilizados:</label>
+          <div class="options-row">
+            <label><input type="checkbox" name="rfb" value="PGD IRPF"> PGD IRPF</label>
+            <label><input type="checkbox" name="rfb" value="Carnê-Leão"> Carnê-Leão</label>
+            <label><input type="checkbox" name="rfb" value="Receitanet"> Receitanet</label>
+            <label><input type="checkbox" name="rfb" value="Outros"> Outros</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question" for="sistema_folha">Sistema de Folha de Pagamento / ERP:</label>
+            <input type="text" id="sistema_folha" name="sistema_folha" placeholder="Ex: Domínio, Alterdata, eSocial..." />
+          </div>
+          <div class="form-group">
+            <label class="question">Como o sistema funciona atualmente?</label>
+            <div class="options-row">
+              <label><input type="radio" name="tipo_folha" value="Local em cada PC"> Local em cada PC</label>
+              <label><input type="radio" name="tipo_folha" value="Web / Nuvem"> Web / Nuvem</label>
+              <label><input type="radio" name="tipo_folha" value="Rede local"> Rede local</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="question" for="backup_folha">Onde ficam salvos os backups ou arquivos gerados da folha?</label>
+          <input type="text" id="backup_folha" name="backup_folha" placeholder="Ex: C:\BackupFolha ou nuvem do sistema" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question">Certificados Digitais utilizados:</label>
+            <div class="options-row">
+              <label><input type="checkbox" name="certificado" value="A1 (Arquivo .pfx)"> A1 (.pfx)</label>
+              <label><input type="checkbox" name="certificado" value="A3 (Token/Cartão)"> A3 (Token/Cartão)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="question">Se usa A1, possui o arquivo (.pfx) e a senha?</label>
+            <div class="options-row">
+              <label><input type="radio" name="a1_disponivel" value="Sim"> Sim</label>
+              <label><input type="radio" name="a1_disponivel" value="Não"> Não</label>
+              <label><input type="radio" name="a1_disponivel" value="Não se aplica"> N/A</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 5. ROTINA E SEGURANÇA -->
+      <fieldset>
+        <legend>5. Rotina de Uso, Autorizações e Observações</legend>
+
+        <div class="form-group">
+          <label class="question">Como é a rotina de acesso aos computadores (até 4)?</label>
+          <div class="options-row">
+            <label><input type="radio" name="rotina_uso" value="Uso exclusivo alternado (um PC por dia)"> Uso exclusivo alternado (um PC por dia)</label>
+            <label><input type="radio" name="rotina_uso" value="Outras pessoas também acessam simultaneamente"> Outras pessoas também acessam</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="question">Autoriza padronizar a pasta raiz nos PCs (ex: C:\Escritorio\Google Drive)?</label>
+            <div class="options-row">
+              <label><input type="radio" name="autoriza_pasta" value="Sim"> Sim</label>
+              <label><input type="radio" name="autoriza_pasta" value="Não"> Não</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="question">Deseja cópia de segurança extra (ex: HD externo)?</label>
+            <div class="options-row">
+              <label><input type="radio" name="backup_extra" value="Sim"> Sim</label>
+              <label><input type="radio" name="backup_extra" value="Não"> Não</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="question" for="observacoes">Observações adicionais / Dúvidas:</label>
+          <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex: Gostaria de manter uma pasta específica fora da sincronização..."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar pelo WhatsApp</button>
+        <button type="button" class="btn-email" onclick="enviarEmail()">Enviar por E-mail</button>
+        <button type="button" class="btn-copy" onclick="copiarRespostas()">Copiar Respostas</button>
+        <button type="button" class="secondary" onclick="window.print()">Salvar PDF / Imprimir</button>
+      </div>
+
+      <div id="status-msg">Respostas copiadas para a área de transferência!</div>
+    </form>
+  </div>
+
+  <footer>
+    <strong>JB TecInfo</strong> • Suporte Técnico e Soluções em Nuvem • WhatsApp: (11) 93498-8383 • E-mail: jbtecinfojonathas@gmail.com
+  </footer>
+</div>
+
+<script>
+  const TELEFONE_DESTINO = "5511934988383";
+  const EMAIL_DESTINO = "jbtecinfojonathas@gmail.com";
+
+  function toggleRustDesk() {
+    const selecionado = document.querySelector('input[name="modalidade_atendimento"]:checked');
+    const box = document.getElementById("rustdeskBox");
+    if (selecionado && selecionado.value.includes("RustDesk")) {
+      box.style.display = "block";
+    } else {
+      box.style.display = "none";
+      document.getElementById("rustdesk_id").value = "";
+    }
+  }
+
+  function getRadioValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : "Não informado";
+  }
+
+  function getCheckboxValues(name) {
+    const els = document.querySelectorAll(`input[name="${name}"]:checked`);
+    return els.length ? Array.from(els).map(e => e.value).join(", ") : "Nenhum";
+  }
+
+  function gerarTextoResumo() {
+    const f = document.getElementById("briefingForm");
+    const modalidade = getRadioValue("modalidade_atendimento");
+    const linhaRustDesk = modalidade.includes("RustDesk")
+      ? `\n• ID RustDesk: ${f.rustdesk_id.value || "Será informado depois"}`
+      : "";
+
+    return `JB TECINFO - LEVANTAMENTO TÉCNICO (GOOGLE DRIVE - ATÉ 4 PCs)
+
+IDENTIFICAÇÃO E ATENDIMENTO
+• Cliente / Escritório: ${f.cliente_nome.value || "Não informado"}
+• WhatsApp/Tel: ${f.cliente_tel.value || "Não informado"}
+• E-mail contato: ${f.cliente_email.value || "Não informado"}
+• Melhor horário: ${f.melhor_horario.value || "Não informado"}
+• Modalidade: ${modalidade}${linhaRustDesk}
+
+1. CONTA GOOGLE
+• Conta dedicada: ${getRadioValue("conta_dedicada")}
+• E-mail Google: ${f.email_google.value || "Não informado"}
+• Plano atual: ${f.plano_google.value}
+• 2FA ativo: ${getRadioValue("dois_fatores")}
+• Recuperação: ${f.email_recuperacao.value || "Não informado"}
+
+2. COMPUTADORES (ATÉ 4 PCs)
+• PC 1: ${f.pc1_nome.value || "-"} | ${f.pc1_so.value} | Livre: ${f.pc1_gb.value || "-"} GB | ${f.pc1_disco.value} | RAM: ${f.pc1_ram.value || "-"} | ${f.pc1_net.value}
+• PC 2: ${f.pc2_nome.value || "-"} | ${f.pc2_so.value} | Livre: ${f.pc2_gb.value || "-"} GB | ${f.pc2_disco.value} | RAM: ${f.pc2_ram.value || "-"} | ${f.pc2_net.value}
+• PC 3: ${f.pc3_nome.value || "-"} | ${f.pc3_so.value} | Livre: ${f.pc3_gb.value || "-"} GB | ${f.pc3_disco.value} | RAM: ${f.pc3_ram.value || "-"} | ${f.pc3_net.value}
+• PC 4: ${f.pc4_nome.value || "-"} | ${f.pc4_so.value} | Livre: ${f.pc4_gb.value || "-"} GB | ${f.pc4_disco.value} | RAM: ${f.pc4_ram.value || "-"} | ${f.pc4_net.value}
+• Usuário Admin: ${getRadioValue("admin_pc")}
+• Internet/Offline: ${f.internet_obs.value || "Não informado"}
+
+3. VOLUME E ARQUIVOS
+• Tamanho total estimado: ${f.tamanho_total.value || "Não informado"}
+• PC mais atualizado hoje: ${f.pc_principal.value || "Não informado"}
+• Locais atuais: ${f.locais_atuais.value || "Não informado"}
+• Tipos de arquivos: ${getCheckboxValues("tipos_arquivos")}
+
+4. SISTEMAS E CERTIFICADOS
+• Receita Federal: ${getCheckboxValues("rfb")}
+• Sistema de Folha/ERP: ${f.sistema_folha.value || "Não informado"}
+• Funcionamento: ${getRadioValue("tipo_folha")}
+• Local de backup folha: ${f.backup_folha.value || "Não informado"}
+• Certificados: ${getCheckboxValues("certificado")}
+• Possui .pfx e senha (A1): ${getRadioValue("a1_disponivel")}
+
+5. ROTINA, SEGURANÇA E OBSERVAÇÕES
+• Rotina de uso: ${getRadioValue("rotina_uso")}
+• Autoriza pasta padrão: ${getRadioValue("autoriza_pasta")}
+• Backup extra (HD externo): ${getRadioValue("backup_extra")}
+• Observações: ${f.observacoes.value || "Nenhuma"}`;
+  }
+
+  function enviarWhatsApp() {
+    const texto = gerarTextoResumo();
+    const url = `https://wa.me/${TELEFONE_DESTINO}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank");
+  }
+
+  function enviarEmail() {
+    const f = document.getElementById("briefingForm");
+    const cliente = f.cliente_nome.value || "Cliente";
+    const assunto = `Levantamento Técnico Google Drive - ${cliente} | JB TecInfo`;
+    const corpo = gerarTextoResumo();
+    const url = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    window.location.href = url;
+  }
+
+  function copiarRespostas() {
+    const texto = gerarTextoResumo();
+    navigator.clipboard.writeText(texto).then(() => {
+      const msg = document.getElementById("status-msg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 5000);
+    });
+  }
+</script>
+
+</body>
+</html>
