@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Solicitar Visita Técnica (WhatsApp)</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --primary: #0D223A;
+      --gold: #E5A93C;
+      --gold-dark: #C88E26;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --email: #2563eb;
+      --email-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(9, 24, 41, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--primary));
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--navy-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .monogram-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 2px 0 0;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    header p {
+      margin: 3px 0 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    form {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .row-cep {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 12px;
+    }
+
+    .row-addr {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+
+    label.question {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      color: var(--navy-dark);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2);
+    }
+
+    .cep-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      min-height: 18px;
+    }
+
+    .cep-status.error {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .cep-status.ok {
+      color: #059669;
+      font-weight: 600;
+    }
+
+    .turno-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .turno-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    .turno-option:has(input:checked) {
+      border-color: var(--gold-dark);
+      background: rgba(229, 169, 60, 0.14);
+      color: var(--navy-dark);
+    }
+
+    .termo-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .termo-box h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--navy-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .termo-box p {
+      margin: 0 0 9px;
+    }
+
+    .termo-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--navy-dark);
+      font-weight: 700;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .termo-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+      flex: 1 1 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-email {
+      background: var(--email);
+      color: #ffffff;
+      flex: 1 1 200px;
+    }
+
+    .btn-email:hover {
+      background: var(--email-dark);
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      flex: 1 1 160px;
+    }
+
+    .btn-copy:hover {
+      background: var(--navy-dark);
+    }
+
+    #status-msg {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      color: #059669;
+      display: none;
+    }
+
+    footer {
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 580px) {
+      .row-2,
+      .row-cep,
+      .row-addr {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-box">
+      <img src="../logo-jb.png" alt="Logo JB TecInfo" onerror="this.onerror=null;this.src='logo-jb.png';this.onerror=function(){this.style.display='none';document.getElementById('logoFallback').style.display='block';};" />
+      <span id="logoFallback" class="monogram-fallback" style="display:none;">JB</span>
+    </div>
+    <div>
+      <div class="brand">JB TecInfo</div>
+      <h1>Solicitar Visita Técnica pelo WhatsApp</h1>
+      <p>Preencha seus dados e aceite o termo da visita técnica para agendar.</p>
+    </div>
+  </header>
+
+  <form id="atendimentoForm">
+    <div class="row-2">
+      <div class="form-group">
+        <label class="question" for="nome">Nome *</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+      </div>
+      <div class="form-group">
+        <label class="question" for="telefone">Telefone / WhatsApp *</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(11) 90000-0000" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="question">Endereço (busca automática por CEP)</label>
+      <div class="row-cep">
+        <div>
+          <input type="text" id="cep" name="cep" maxlength="9" placeholder="CEP (00000-000)" oninput="buscarCEP()" />
+        </div>
+        <div>
+          <input type="text" id="logradouro" name="logradouro" placeholder="Rua / Avenida" />
+        </div>
+      </div>
+      <div id="cepStatus" class="cep-status"></div>
+    </div>
+
+    <div class="row-addr">
+      <div class="form-group">
+        <input type="text" id="bairro_cidade" name="bairro_cidade" placeholder="Bairro - Cidade/UF" />
+      </div>
+      <div class="form-group">
+        <input type="text" id="numero_comp" name="numero_comp" placeholder="Nº / Complemento" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="question" for="descricao">Descrição do problema *</label>
+      <textarea id="descricao" name="descricao" rows="4" placeholder="Ex: Notebook não liga, lentidão, rede Wi-Fi caindo..." required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="question">Preferência de atendimento</label>
+      <div class="turno-group">
+        <label class="turno-option">
+          <input type="radio" name="turno" value="Manhã" checked /> Manhã
+        </label>
+        <label class="turno-option">
+          <input type="radio" name="turno" value="Tarde" /> Tarde
+        </label>
+      </div>
+    </div>
+
+    <div class="termo-box">
+      <h2>TERMO DE ACEITE – VISITA TÉCNICA</h2>
+      <p>Declaro estar ciente e de acordo com o valor de <strong>R$ 200,00 (duzentos reais)</strong> referente à visita técnica da JB Tec Info, que contempla até <strong>1 (uma) hora de atendimento presencial</strong>.</p>
+      <p>Caso seja necessário ultrapassar esse período ou realizar serviços adicionais, será apresentado orçamento prévio para minha aprovação.</p>
+      <p>Estou ciente de que o pagamento da visita técnica é devido independentemente da resolução imediata do problema, pois remunera o deslocamento e a disponibilidade profissional.</p>
+      <label class="termo-label" for="aceite_termo">
+        <input type="checkbox" id="aceite_termo" name="aceite_termo" required />
+        <span>Ao marcar a opção de aceite, confirmo minha concordância com as condições e valores apresentados.</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Solicitar Atendimento pelo WhatsApp</button>
+      <button type="button" class="btn-email" onclick="enviarEmail()">Enviar por E-mail</button>
+      <button type="button" class="btn-copy" onclick="copiarMensagem()">Copiar Resumo</button>
+    </div>
+
+    <div id="status-msg">Resumo copiado para a área de transferência!</div>
+  </form>
+
+  <footer>
+    <strong>JB TecInfo</strong> • WhatsApp: (11) 93498-8383 • E-mail: jbtecinfojonathas@gmail.com
+  </footer>
+</div>
+
+<script>
+  const TELEFONE_DESTINO = "5511934988383";
+  const EMAIL_DESTINO = "jbtecinfojonathas@gmail.com";
+  const TEXTO_TERMO = "TERMO DE ACEITE – VISITA TÉCNICA: Declaro estar ciente e de acordo com o valor de R$ 200,00 (duzentos reais) referente à visita técnica da JB Tec Info (até 1 hora presencial), orçamento prévio para excedente/adicionais, pagamento devido independentemente da resolução imediata e concordância confirmada.";
+
+  let cepTimer = null;
+
+  function buscarCEP() {
+    clearTimeout(cepTimer);
+    const input = document.getElementById("cep");
+    const status = document.getElementById("cepStatus");
+    const digits = input.value.replace(/\D/g, "");
+
+    if (digits.length > 5) {
+      input.value = digits.slice(0, 5) + "-" + digits.slice(5, 8);
+    }
+
+    if (digits.length < 8) {
+      status.textContent = "";
+      status.className = "cep-status";
+      return;
+    }
+
+    cepTimer = setTimeout(async () => {
+      status.textContent = "Buscando CEP...";
+      status.className = "cep-status";
+
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+        const data = await res.json();
+
+        if (data.erro) {
+          status.textContent = "CEP não encontrado. Preencha manualmente.";
+          status.className = "cep-status error";
+          return;
+        }
+
+        document.getElementById("logradouro").value = data.logradouro || "";
+        const bairro = data.bairro || "";
+        const cidadeUf = [data.localidade, data.uf].filter(Boolean).join("/");
+        document.getElementById("bairro_cidade").value = [bairro, cidadeUf].filter(Boolean).join(" - ");
+
+        status.textContent = "Endereço preenchido via ViaCEP.";
+        status.className = "cep-status ok";
+        document.getElementById("numero_comp").focus();
+      } catch (e) {
+        status.textContent = "Falha ao consultar CEP. Preencha manualmente.";
+        status.className = "cep-status error";
+      }
+    }, 250);
+  }
+
+  function gerarMensagem() {
+    const f = document.getElementById("atendimentoForm");
+    const turno = document.querySelector('input[name="turno"]:checked')?.value || "Não informado";
+    const aceitou = f.aceite_termo.checked ? "Sim" : "Não";
+
+    const enderecoPartes = [
+      f.logradouro.value.trim(),
+      f.numero_comp.value.trim(),
+      f.bairro_cidade.value.trim(),
+      f.cep.value.trim() ? `CEP ${f.cep.value.trim()}` : ""
+    ].filter(Boolean).join(" | ");
+
+    return `JB TECINFO - SOLICITAÇÃO DE VISITA TÉCNICA
+• Nome: ${f.nome.value.trim() || "Não informado"}
+• Telefone/WhatsApp: ${f.telefone.value.trim() || "Não informado"}
+• Endereço: ${enderecoPartes || "Não informado"}
+• Preferência: ${turno}
+• Problema: ${f.descricao.value.trim() || "Não informado"}
+• Aceite do termo: ${aceitou} — ${TEXTO_TERMO}`;
+  }
+
+  function validarBasico() {
+    const f = document.getElementById("atendimentoForm");
+    if (!f.nome.value.trim() || !f.telefone.value.trim() || !f.descricao.value.trim()) {
+      alert("Preencha Nome, Telefone/WhatsApp e Descrição do problema.");
+      return false;
+    }
+    if (!f.aceite_termo.checked) {
+      alert("Marque o Termo de Aceite – Visita Técnica (R$ 200,00) para prosseguir.");
+      f.aceite_termo.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function enviarWhatsApp() {
+    if (!validarBasico()) return;
+    const texto = gerarMensagem();
+    window.open(`https://wa.me/${TELEFONE_DESTINO}?text=${encodeURIComponent(texto)}`, "_blank");
+  }
+
+  function enviarEmail() {
+    if (!validarBasico()) return;
+    const f = document.getElementById("atendimentoForm");
+    const assunto = `Solicitação de Visita Técnica - ${f.nome.value.trim()} | JB TecInfo`;
+    const corpo = gerarMensagem();
+    window.location.href = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  }
+
+  function copiarMensagem() {
+    if (!validarBasico()) return;
+    const texto = gerarMensagem();
+    navigator.clipboard.writeText(texto).then(() => {
+      const msg = document.getElementById("status-msg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 4000);
+    });
+  }
+</script>
+
+</body>
+</html>
