@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Solicitar Atendimento Remoto (RustDesk)</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --primary: #0D223A;
+      --gold: #E5A93C;
+      --gold-dark: #C88E26;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --email: #2563eb;
+      --email-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(9, 24, 41, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--primary));
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--navy-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .monogram-fallback {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 2px 0 0;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    header p {
+      margin: 3px 0 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    form {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label.question {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      color: var(--navy-dark);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2);
+    }
+
+    .helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .tutorial-link {
+      color: var(--email-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .tutorial-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px dashed var(--gold-dark);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .termo-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 16px;
+      font-size: 0.89rem;
+    }
+
+    .termo-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .termo-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+      flex: 1 1 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-email {
+      background: var(--email);
+      color: #ffffff;
+      flex: 1 1 200px;
+    }
+
+    .btn-email:hover {
+      background: var(--email-dark);
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      flex: 1 1 160px;
+    }
+
+    .btn-copy:hover {
+      background: var(--navy-dark);
+    }
+
+    #status-msg {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      color: #059669;
+      display: none;
+    }
+
+    footer {
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 580px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-box">
+      <img src="../logo-jb.png" alt="Logo JB TecInfo" onerror="this.onerror=null;this.src='logo-jb.png';this.onerror=function(){this.style.display='none';document.getElementById('logoFallback').style.display='block';};" />
+      <span id="logoFallback" class="monogram-fallback" style="display:none;">JB</span>
+    </div>
+    <div>
+      <div class="brand">JB TecInfo</div>
+      <h1>Solicitar Atendimento Remoto</h1>
+      <p>Acesso seguro via RustDesk • Agendamento mediante pagamento antecipado via PIX.</p>
+    </div>
+  </header>
+
+  <form id="remotoForm">
+    <div class="row-2">
+      <div class="form-group">
+        <label class="question" for="nome">Nome *</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+      </div>
+      <div class="form-group">
+        <label class="question" for="telefone">Telefone / WhatsApp *</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(11) 90000-0000" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="question" for="rustdesk_id">ID do RustDesk *</label>
+      <input type="text" id="rustdesk_id" name="rustdesk_id" placeholder="Ex: 123 456 789" />
+      <div class="helper-row">
+        <label class="check-inline" for="sem_rustdesk">
+          <input type="checkbox" id="sem_rustdesk" onchange="toggleSemRustDesk()" />
+          Ainda não tenho o RustDesk instalado
+        </label>
+        <a class="tutorial-link" href="supremtut.html" target="_blank" rel="noopener">
+          Ver instruções e tutorial de instalação
+        </a>
+      </div>
+      <div id="tutorialBox" class="tutorial-box">
+        Abra a página <a class="tutorial-link" href="supremtut.html" target="_blank" rel="noopener">Tutorial Instalação</a> para baixar o RustDesk, fazer login na conta gratuita (necessário para o funcionamento correto.) e pegar seu ID antes de enviar.
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label class="question" for="modalidade">Modalidade / Tempo estimado</label>
+        <select id="modalidade" name="modalidade">
+          <option value="Remoto Express (até 30 min — R$ 100,00)">Remoto Express (até 30 min — R$ 100,00)</option>
+          <option value="Hora Técnica Remota (R$ 200,00/h)">Hora Técnica Remota (R$ 200,00/h)</option>
+          <option value="Manutenção Servidor Windows Remoto (R$ 250,00)">Servidor Windows Remoto (R$ 250,00)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="question" for="horario">Melhor horário</label>
+        <input type="text" id="horario" name="horario" placeholder="Ex: Hoje às 15h ou Amanhã..." />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="question" for="descricao">O que precisa ser resolvido? *</label>
+      <textarea id="descricao" name="descricao" rows="4" placeholder="Ex: Configurar e-mail, lentidão, impressora em rede, instalar um Certificado ou ajuste no sistema..." required></textarea>
+    </div>
+
+    <div class="termo-box">
+      <label class="termo-label" for="aceite_pix">
+        <input type="checkbox" id="aceite_pix" required />
+        <span>Concordo que o agendamento do atendimento remoto exige pagamento antecipado via PIX (chave 11934988383), com garantia de 24h sobre o procedimento executado.</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Solicitar Atendimento Remoto no WhatsApp</button>
+      <button type="button" class="btn-email" onclick="enviarEmail()">Enviar por E-mail</button>
+      <button type="button" class="btn-copy" onclick="copiarResumo()">Copiar Resumo</button>
+    </div>
+
+    <div id="status-msg">Resumo copiado para a área de transferência!</div>
+  </form>
+
+  <footer>
+    <strong>JB TecInfo</strong> • WhatsApp: (11) 93498-8383 • PIX: 11934988383 • jbtecinfojonathas@gmail.com
+  </footer>
+</div>
+
+<script>
+  const TELEFONE_DESTINO = "5511934988383";
+  const EMAIL_DESTINO = "jbtecinfojonathas@gmail.com";
+
+  function toggleSemRustDesk() {
+    const marcado = document.getElementById("sem_rustdesk").checked;
+    const idInput = document.getElementById("rustdesk_id");
+    const box = document.getElementById("tutorialBox");
+
+    box.style.display = marcado ? "block" : "none";
+    if (marcado) {
+      idInput.value = "";
+      idInput.placeholder = "Instale pelo tutorial antes ou informe depois";
+    } else {
+      idInput.placeholder = "Ex: 123 456 789";
+    }
+  }
+
+  function validarFormulario() {
+    const f = document.getElementById("remotoForm");
+    const semRustDesk = document.getElementById("sem_rustdesk").checked;
+    const idRustDesk = f.rustdesk_id.value.trim();
+
+    if (!f.nome.value.trim() || !f.telefone.value.trim() || !f.descricao.value.trim()) {
+      alert("Preencha Nome, Telefone/WhatsApp e a descrição do problema.");
+      return false;
+    }
+    if (!semRustDesk && !idRustDesk) {
+      alert("Informe o ID do RustDesk ou marque 'Ainda não tenho o RustDesk instalado'.");
+      f.rustdesk_id.focus();
+      return false;
+    }
+    if (!document.getElementById("aceite_pix").checked) {
+      alert("Confirme o aceite do pagamento antecipado via PIX para prosseguir.");
+      return false;
+    }
+    return true;
+  }
+
+  function gerarResumo() {
+    const f = document.getElementById("remotoForm");
+    const semRustDesk = document.getElementById("sem_rustdesk").checked;
+    const rustdeskInfo = semRustDesk
+      ? "Ainda não instalado (encaminhar tutorial)"
+      : (f.rustdesk_id.value.trim() || "Não informado");
+
+    return `JB TECINFO - ATENDIMENTO REMOTO (RUSTDESK)
+• Nome: ${f.nome.value.trim() || "Não informado"}
+• Telefone/WhatsApp: ${f.telefone.value.trim() || "Não informado"}
+• ID RustDesk: ${rustdeskInfo}
+• Modalidade: ${f.modalidade.value}
+• Melhor horário: ${f.horario.value.trim() || "A combinar"}
+• Problema: ${f.descricao.value.trim() || "Não informado"}
+• Pagamento antecipado PIX (11934988383): Aceito`;
+  }
+
+  function enviarWhatsApp() {
+    if (!validarFormulario()) return;
+    const url = `https://wa.me/${TELEFONE_DESTINO}?text=${encodeURIComponent(gerarResumo())}`;
+    window.open(url, "_blank");
+  }
+
+  function enviarEmail() {
+    if (!validarFormulario()) return;
+    const nome = document.getElementById("nome").value.trim();
+    const assunto = `Atendimento Remoto RustDesk - ${nome} | JB TecInfo`;
+    window.location.href = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(gerarResumo())}`;
+  }
+
+  function copiarResumo() {
+    if (!validarFormulario()) return;
+    navigator.clipboard.writeText(gerarResumo()).then(() => {
+      const msg = document.getElementById("status-msg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 4000);
+    });
+  }
+</script>
+
+</body>
+</html>
