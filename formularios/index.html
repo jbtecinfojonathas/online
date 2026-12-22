@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Central de Links dos Formulários</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --primary: #0D223A;
+      --gold: #E5A93C;
+      --gold-dark: #C88E26;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #059669;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px 14px; line-height: 1.5; }
+    .container { max-width: 820px; margin: 0 auto; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(9,24,41,.1); }
+    header { background: linear-gradient(135deg, var(--navy-dark), var(--primary)); color: #fff; border-bottom: 3px solid var(--gold); padding: 20px 24px; display: flex; align-items: center; gap: 14px; }
+    .logo-box { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--gold); background: var(--navy-dark); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .fallback { color: var(--gold); font-weight: 800; font-size: 18px; display: none; }
+    .brand { font-size: .88rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .7px; }
+    header h1 { margin: 2px 0 0; font-size: 1.28rem; }
+    header p { margin: 3px 0 0; color: #cbd5e1; font-size: .88rem; }
+    .body { padding: 22px; }
+    .base-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 8px; padding: 14px; margin-bottom: 18px; }
+    .base-box label { display: block; font-size: .86rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .base-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .base-row input { flex: 1 1 280px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: .9rem; }
+    .preset-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .preset-btns button { background: #e2e8f0; color: var(--primary); border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+    .preset-btns button:hover { background: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .item { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; transition: border-color .2s; }
+    .item:hover { border-color: var(--gold-dark); }
+    .info { flex: 1 1 280px; min-width: 0; }
+    .title { font-weight: 700; color: var(--navy-dark); font-size: 1rem; margin-bottom: 2px; }
+    .desc { font-size: .86rem; color: var(--muted); margin-bottom: 4px; }
+    .url-preview { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: var(--primary); background: #f1f5f9; padding: 3px 7px; border-radius: 4px; word-break: break-all; display: inline-block; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.btn { border: none; padding: 9px 13px; border-radius: 7px; font-weight: 700; font-size: .84rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    a.btn { border: none; padding: 9px 13px; border-radius: 7px; font-weight: 700; font-size: .84rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-copy { background: var(--primary); color: var(--gold); border: 1px solid var(--gold) !important; }
+    .btn-copy:hover { background: var(--navy-dark); }
+    .btn-open { background: #e2e8f0; color: var(--navy-dark); }
+    .btn-open:hover { background: #cbd5e1; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-wa:hover { background: var(--whatsapp-dark); }
+    #toast { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-size: .88rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 999; }
+    footer { background: #f8fafc; border-top: 1px solid var(--border); padding: 12px; text-align: center; font-size: .82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo-box">
+      <img src="../logo-jb.png" alt="JB TecInfo" onerror="this.onerror=null;this.src='../logo.jpg';this.onerror=function(){this.style.display='none';document.getElementById('fb').style.display='block';};" />
+      <span id="fb" class="fallback">JB</span>
+    </div>
+    <div>
+      <div class="brand">JB TecInfo</div>
+      <h1>Central de Links dos Formulários</h1>
+      <p>Gere, copie ou envie direto pelo WhatsApp o link de cada formulário.</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="base-box">
+      <label for="baseUrl">URL base da pasta de formulários (detectada automaticamente ou escolha um atalho):</label>
+      <div class="base-row">
+        <input id="baseUrl" type="text" oninput="render()" />
+      </div>
+      <div class="preset-btns">
+        <button type="button" onclick="setBase('auto')">Detectar atual</button>
+        <button type="button" onclick="setBase('https://jbtecinfojonathas.github.io/online/formularios/')">GitHub Pages (/formularios/)</button>
+        <button type="button" onclick="setBase('https://jbtecinfojonathas.github.io/online/formulario/')">GitHub Pages (/formulario/)</button>
+        <button type="button" onclick="setBase('https://jbtecinfo.com.br/formularios/')">Domínio jbtecinfo.com.br</button>
+      </div>
+    </div>
+
+    <div class="grid" id="lista"></div>
+  </div>
+
+  <footer><strong>JB TecInfo</strong> • WhatsApp: (11) 93498-8383 • jbtecinfojonathas@gmail.com</footer>
+</div>
+
+<div id="toast">Link copiado para a área de transferência!</div>
+
+<script>
+  const FORMULARIOS = [
+    {
+      arquivo: "solic_manut_upgrade.html",
+      titulo: "Solicitação de Manutenção e Upgrade",
+      desc: "Desktop, All in One ou Notebook • Hardware ou Lógica • Upgrade de peças ou sistemas."
+    },
+    {
+      arquivo: "triagem_manut_reparos.html",
+      titulo: "Triagem: Manutenção, Formatação e Reparos",
+      desc: "Diagnóstico, limpeza, pasta térmica, tela, teclado, carcaça, monitor e formatação."
+    },
+    {
+      arquivo: "restaur_backup.html",
+      titulo: "Recuperação de Dados e Backup",
+      desc: "HD, SSD, pendrive, cartão SD, faixa de volume e rotina de backup."
+    },
+    {
+      arquivo: "rede_serv_contr.html",
+      titulo: "Redes, Servidores e Contratos de TI",
+      desc: "Wi-Fi/Mesh, cabeamento RJ45, servidor Linux/Windows, Map-OS e planos mensais."
+    },
+    {
+      arquivo: "gdrive4.html",
+      titulo: "Levantamento Técnico — Google Drive (Até 4 PCs)",
+      desc: "Sincronização em nuvem, mapeamento de até 4 computadores, certificados e RustDesk."
+    }
+  ];
+
+  function detectarBaseAtual() {
+    const href = window.location.href.split("?")[0].split("#")[0];
+    return href.substring(0, href.lastIndexOf("/") + 1);
+  }
+
+  function normalizarBase(url) {
+    let limpo = (url || "").trim();
+    if (!limpo) return detectarBaseAtual();
+    if (!limpo.endsWith("/")) limpo += "/";
+    return limpo;
+  }
+
+  function setBase(valor) {
+    const input = document.getElementById("baseUrl");
+    input.value = valor === "auto" ? detectarBaseAtual() : valor;
+    render();
+  }
+
+  function mostrarToast(texto) {
+    const t = document.getElementById("toast");
+    t.textContent = texto;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+
+  function copiarLink(url) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(() => {
+        mostrarToast("Link copiado para a área de transferência!");
+      }).catch(() => fallbackCopy(url));
+    } else {
+      fallbackCopy(url);
+    }
+  }
+
+  function fallbackCopy(texto) {
+    const area = document.createElement("textarea");
+    area.value = texto;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    document.body.removeChild(area);
+    mostrarToast("Link copiado para a área de transferência!");
+  }
+
+  function enviarWhatsApp(titulo, url) {
+    const msg = `Olá! Segue o link do formulário da JB TecInfo (${titulo}) para preenchimento rápido:
+${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function render() {
+    const base = normalizarBase(document.getElementById("baseUrl").value);
+    const lista = document.getElementById("lista");
+    lista.innerHTML = FORMULARIOS.map(f => {
+      const fullUrl = base + f.arquivo;
+      const safeUrl = fullUrl.replace(/'/g, "\'");
+      const safeTitle = f.titulo.replace(/'/g, "\'");
+      return `
+        <div class="item">
+          <div class="info">
+            <div class="title">${f.titulo}</div>
+            <div class="desc">${f.desc}</div>
+            <div class="url-preview">${fullUrl}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-copy" onclick="copiarLink('${safeUrl}')">Copiar link</button>
+            <button type="button" class="btn btn-wa" onclick="enviarWhatsApp('${safeTitle}', '${safeUrl}')">Enviar no WhatsApp</button>
+            <a class="btn btn-open" href="${f.arquivo}" target="_blank" rel="noopener">Abrir</a>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("baseUrl").value = detectarBaseAtual();
+  render();
+</script>
+</body>
+</html>

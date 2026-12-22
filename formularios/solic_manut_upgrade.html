@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>JB TecInfo — Formulário de Manutenção</title>
+  <style>
+    :root {
+      --navy-dark: #091829;
+      --primary: #0D223A;
+      --gold: #E5A93C;
+      --gold-dark: #C88E26;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --email: #2563eb;
+      --email-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px 14px; line-height: 1.5; }
+    .container { max-width: 840px; margin: 0 auto; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(9,24,41,.1); }
+    header { background: linear-gradient(135deg, var(--navy-dark), var(--primary)); color: #fff; border-bottom: 3px solid var(--gold); padding: 18px 24px; display: flex; align-items: center; gap: 14px; }
+    .logo-box { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--gold); background: var(--navy-dark); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .fallback { color: var(--gold); font-weight: 800; font-size: 18px; display: none; }
+    .brand { font-size: .88rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .7px; }
+    header h1 { margin: 2px 0 0; font-size: 1.25rem; }
+    header p { margin: 3px 0 0; color: #cbd5e1; font-size: .88rem; }
+    .body { padding: 22px; }
+    fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    legend { font-weight: 700; color: var(--primary); padding: 2px 10px; border-left: 4px solid var(--gold); background: #f8fafc; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    label.q { display: block; font-weight: 600; font-size: .9rem; color: var(--navy-dark); margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: .92rem; background: #fff; }
+    .opts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .opts label { display: flex; align-items: center; gap: 6px; font-size: .9rem; cursor: pointer; background: #f8fafc; border: 1px solid var(--border); padding: 7px 11px; border-radius: 6px; }
+    .cond { display: none; margin-top: 10px; padding: 12px; background: #f8fafc; border: 1px dashed var(--gold-dark); border-radius: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button { border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: .92rem; }
+    .wa { background: var(--whatsapp); color: #fff; flex: 1 1 200px; }
+    .wa:hover { background: var(--whatsapp-dark); }
+    .em { background: var(--email); color: #fff; flex: 1 1 200px; }
+    .em:hover { background: var(--email-dark); }
+    .cp { background: var(--primary); color: var(--gold); border: 1px solid var(--gold); }
+    .sec { background: #e2e8f0; color: var(--text); }
+    #msg { display: none; margin-top: 10px; color: #059669; font-weight: 700; text-align: center; }
+    footer { background: #f8fafc; border-top: 1px solid var(--border); padding: 12px; text-align: center; font-size: .82rem; color: var(--muted); }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } header { flex-direction: column; align-items: flex-start; } }
+    @media print { .actions, #msg { display: none; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo-box">
+      <img src="logo.jpg" alt="JB TecInfo" onerror="this.style.display='none';document.getElementById('fb').style.display='block';" />
+      <span id="fb" class="fallback">JB</span>
+    </div>
+    <div>
+      <div class="brand">JB TecInfo</div>
+      <h1>Solicitação de Manutenção e Upgrade</h1>
+      <p>Preencha o tipo de equipamento, serviço e upgrade para enviar via WhatsApp.</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <form id="formManutencao">
+      <fieldset>
+        <legend>1. Cliente e Modalidade</legend>
+        <div class="row">
+          <div><label class="q" for="nome">Nome / Empresa</label><input id="nome" type="text" placeholder="Ex: João Silva / Empresa X" /></div>
+          <div><label class="q" for="tel">WhatsApp do Cliente</label><input id="tel" type="tel" placeholder="(11) 90000-0000" /></div>
+        </div>
+        <label class="q">Modalidade de Atendimento</label>
+        <div class="opts">
+          <label><input type="radio" name="atend" value="Bancada (JB TecInfo)" onchange="toggleRust()" checked /> Bancada</label>
+          <label><input type="radio" name="atend" value="Presencial" onchange="toggleRust()" /> Presencial</label>
+          <label><input type="radio" name="atend" value="Remoto (RustDesk)" onchange="toggleRust()" /> Remoto (RustDesk)</label>
+        </div>
+        <div id="rustBox" class="cond">
+          <label class="q" for="rustId">ID do RustDesk</label>
+          <input id="rustId" type="text" placeholder="Ex: 123 456 789" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Tipo de Equipamento</legend>
+        <div class="opts">
+          <label><input type="radio" name="equipTipo" value="Desktop" required /> Desktop</label>
+          <label><input type="radio" name="equipTipo" value="All in One" /> All in One</label>
+          <label><input type="radio" name="equipTipo" value="Notebook" /> Notebook</label>
+        </div>
+        <div class="row">
+          <div><label class="q" for="modelo">Marca / Modelo</label><input id="modelo" type="text" placeholder="Ex: Dell Inspiron 3511 / Lenovo AIO" /></div>
+          <div><label class="q" for="patrimonio">Série / Patrimônio (opcional)</label><input id="patrimonio" type="text" placeholder="Service Tag ou etiqueta" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Tipo de Serviço</legend>
+        <div class="opts">
+          <label><input type="checkbox" name="tipoSrv" value="Hardware" onchange="toggleBlocos()" /> Hardware</label>
+          <label><input type="checkbox" name="tipoSrv" value="Lógica" onchange="toggleBlocos()" /> Lógica</label>
+        </div>
+
+        <div id="boxHardware" class="cond">
+          <label class="q">Detalhes de Hardware</label>
+          <div class="opts">
+            <label><input type="checkbox" name="detHw" value="Diagnóstico / Teste" /> Diagnóstico / Teste</label>
+            <label><input type="checkbox" name="detHw" value="Limpeza + Pasta Térmica" /> Limpeza + Pasta Térmica</label>
+            <label><input type="checkbox" name="detHw" value="Fonte / DC Jack / Bateria" /> Fonte / DC Jack / Bateria</label>
+            <label><input type="checkbox" name="detHw" value="Tela / Teclado / Carcaça" /> Tela / Teclado / Carcaça</label>
+            <label><input type="checkbox" name="detHw" value="Placa-Mãe / Monitor" /> Placa-Mãe / Monitor</label>
+          </div>
+        </div>
+
+        <div id="boxLogica" class="cond">
+          <label class="q">Detalhes de Lógica / Sistema</label>
+          <div class="opts">
+            <label><input type="checkbox" name="detLg" value="Formatação (sem backup)" /> Formatação (sem backup)</label>
+            <label><input type="checkbox" name="detLg" value="Formatação (com backup)" /> Formatação (com backup)</label>
+            <label><input type="checkbox" name="detLg" value="Remoção de vírus / Otimização" /> Vírus / Otimização</label>
+            <label><input type="checkbox" name="detLg" value="Drivers / E-mail / Rede" /> Drivers / E-mail / Rede</label>
+            <label><input type="checkbox" name="detLg" value="Conversão UEFI/GPT" /> Conversão UEFI/GPT</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Upgrade</legend>
+        <div class="opts">
+          <label><input type="checkbox" name="upgTipo" value="Upgrade de Hardware" onchange="toggleBlocos()" /> Upgrade de Hardware</label>
+          <label><input type="checkbox" name="upgTipo" value="Upgrade de Sistemas" onchange="toggleBlocos()" /> Upgrade de Sistemas</label>
+        </div>
+
+        <div id="boxUpgrade" class="cond">
+          <label class="q" for="upgDet">O que deseja atualizar? (Ex: SSD NVMe, RAM DDR4/DDR5, Windows 11, Linux, Office)</label>
+          <input id="upgDet" type="text" placeholder="Ex: 16GB RAM DDR4 + SSD 512GB NVMe / Migração para Windows 11" />
+        </div>
+
+        <label class="q" for="relato">Relato do defeito / Observações</label>
+        <textarea id="relato" rows="3" placeholder="Descreva sintomas, urgência ou necessidade de backup..."></textarea>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="wa" onclick="sendWA()">Enviar pelo WhatsApp</button>
+        <button type="button" class="em" onclick="sendMail()">Enviar por E-mail</button>
+        <button type="button" class="cp" onclick="copyTxt()">Copiar Respostas</button>
+        <button type="button" class="sec" onclick="window.print()">PDF / Imprimir</button>
+      </div>
+      <div id="msg">Resumo copiado!</div>
+    </form>
+  </div>
+
+  <footer><strong>JB TecInfo</strong> • WhatsApp: (11) 93498-8383 • jbtecinfojonathas@gmail.com</footer>
+</div>
+
+<script>
+  const WA = "5511934988383";
+  const MAIL = "jbtecinfojonathas@gmail.com";
+
+  const valR = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "Não informado";
+  const valC = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value).join(", ") || "Nenhum";
+
+  function toggleRust() {
+    const isRemoto = valR("atend").includes("RustDesk");
+    document.getElementById("rustBox").style.display = isRemoto ? "block" : "none";
+  }
+
+  function toggleBlocos() {
+    const tipos = [...document.querySelectorAll('input[name="tipoSrv"]:checked')].map(el => el.value);
+    const upgs = [...document.querySelectorAll('input[name="upgTipo"]:checked')].map(el => el.value);
+
+    document.getElementById("boxHardware").style.display = tipos.includes("Hardware") ? "block" : "none";
+    document.getElementById("boxLogica").style.display = tipos.includes("Lógica") ? "block" : "none";
+    document.getElementById("boxUpgrade").style.display = upgs.length > 0 ? "block" : "none";
+  }
+
+  function resumo() {
+    const atend = valR("atend");
+    const rust = atend.includes("RustDesk") ? `\n• ID RustDesk: ${document.getElementById("rustId").value || "Informar depois"}` : "";
+    const hw = valC("detHw");
+    const lg = valC("detLg");
+    const upg = valC("upgTipo");
+    const upgDet = document.getElementById("upgDet").value;
+
+    return [
+      "JB TECINFO - SOLICITAÇÃO DE MANUTENÇÃO",
+      `• Cliente: ${document.getElementById("nome").value || "-"} | Tel: ${document.getElementById("tel").value || "-"}`,
+      `• Atendimento: ${atend}${rust}`,
+      `• Equipamento: ${valR("equipTipo")} | Modelo: ${document.getElementById("modelo").value || "-"} | Série/Pat.: ${document.getElementById("patrimonio").value || "-"}`,
+      `• Tipo de serviço: ${valC("tipoSrv")}`,
+      hw !== "Nenhum" ? `• Detalhes Hardware: ${hw}` : null,
+      lg !== "Nenhum" ? `• Detalhes Lógica: ${lg}` : null,
+      `• Upgrade: ${upg}${upgDet ? ` (${upgDet})` : ""}`,
+      `• Relato/Obs: ${document.getElementById("relato").value || "-"}`
+    ].filter(Boolean).join("\n");
+  }
+
+  function sendWA() {
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(resumo())}`, "_blank");
+  }
+
+  function sendMail() {
+    const nome = document.getElementById("nome").value || "Cliente";
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Manutenção JB TecInfo - " + nome)}&body=${encodeURIComponent(resumo())}`;
+  }
+
+  function copyTxt() {
+    navigator.clipboard.writeText(resumo()).then(() => {
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 4000);
+    });
+  }
+</script>
+</body>
+</html>
